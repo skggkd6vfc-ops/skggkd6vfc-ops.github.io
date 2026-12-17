@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skggkd6vfc-ops.github.io/osong-hillstate/sitemap.xml
