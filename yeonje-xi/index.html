@@ -258,8 +258,8 @@
   /* band list */
   .bands{overflow:hidden;margin:0 0 14px}
   .band{
-    display:flex;align-items:center;gap:10px;width:100%;min-height:46px;
-    padding:11px 15px;border-bottom:1px solid var(--line);text-align:left;
+    display:flex;align-items:center;gap:8px;width:100%;min-height:46px;
+    padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;
     transition:background .13s ease;
   }
   .band:last-child{border-bottom:0}
@@ -268,8 +268,8 @@
   .band[aria-pressed="true"] .band__f{color:var(--brass);font-weight:800}
   .band[aria-pressed="true"] .band__p{color:var(--xi)}
   @media (prefers-color-scheme: dark){ .band[aria-pressed="true"] .band__p{color:var(--brass-soft)} }
-  .band__f{width:70px;flex:none;font-size:12px;color:var(--muted);letter-spacing:-0.01em}
-  .band__p{flex:1;text-align:right;font-size:13px;font-weight:700;letter-spacing:-0.035em}
+  .band__f{width:62px;flex:none;font-size:11.5px;color:var(--muted);letter-spacing:-0.02em}
+  .band__p{flex:1;text-align:right;font-size:12.5px;font-weight:700;letter-spacing:-0.04em;white-space:nowrap}
 
   .toggle{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
