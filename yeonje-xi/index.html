@@ -264,12 +264,12 @@
   }
   .band:last-child{border-bottom:0}
   .band:active{background:var(--tint)}
-  .band[aria-pressed="true"]{background:var(--tint)}
+  .band[aria-pressed="true"]{background:var(--tint);box-shadow:inset 3px 0 0 var(--brass)}
   .band[aria-pressed="true"] .band__f{color:var(--brass);font-weight:800}
-  .band__f{width:76px;flex:none;font-size:12px;color:var(--muted);letter-spacing:-0.01em}
-  .band__p{flex:1;text-align:right;font-size:13.5px;font-weight:700;letter-spacing:-0.03em}
-  .band__p small{font-size:11px;color:var(--muted);font-weight:500}
-  .band[aria-pressed="true"]::after{content:"선택";font-size:9px;color:var(--brass);letter-spacing:.02em}
+  .band[aria-pressed="true"] .band__p{color:var(--xi)}
+  @media (prefers-color-scheme: dark){ .band[aria-pressed="true"] .band__p{color:var(--brass-soft)} }
+  .band__f{width:70px;flex:none;font-size:12px;color:var(--muted);letter-spacing:-0.01em}
+  .band__p{flex:1;text-align:right;font-size:13px;font-weight:700;letter-spacing:-0.035em}
 
   .toggle{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -923,6 +923,7 @@
     if(out.length===0) return "0원";
     return out.join(" ")+(won>0?"":" 원");
   }
+  function fmtShort(n){ return fmtKR(n).replace(/ 원$/,""); }
   function wonNum(n){ return Math.round(n).toLocaleString("ko-KR")+"원"; }
 
   function compute(base){
@@ -974,7 +975,7 @@
       b.setAttribute("data-i", String(i));
       var priceTxt = (bd.min===bd.max)
         ? '<span class="band__p num">'+fmtKR(bd.min)+'</span>'
-        : '<span class="band__p num">'+fmtKR(bd.min)+'<small> ~</small></span>';
+        : '<span class="band__p num">'+fmtShort(bd.min)+' ~ '+fmtKR(bd.max)+'</span>';
       b.innerHTML = '<span class="band__f">'+bd.b+'</span>'+priceTxt;
       b.addEventListener("click", function(){
         state.band = i;
@@ -1002,9 +1003,9 @@
     document.getElementById("q-service").textContent = t.servicePy.toFixed(2)+"평";
     document.getElementById("q-live").textContent = t.livePy.toFixed(2)+"평";
 
-    var rangeTxt = "선택 <b>"+bd.b+"</b> · 이 타입 공급금액 <b>"+fmtKR(t.bands[0].min)+" ~ "+
-      fmtKR(t.bands[t.bands.length-1].max)+"</b>";
-    if(bd.min!==bd.max){ rangeTxt += "<br>같은 층 구간에서 "+fmtKR(bd.min)+" ~ "+fmtKR(bd.max)+" (동·호에 따라 다름)"; }
+    var rangeTxt = "<b>"+bd.b+"</b> 구간 · "+t.code+" 공급금액 <b>"+fmtKR(t.bands[0].min)+" ~ "+
+      fmtKR(t.bands[t.bands.length-1].max)+"</b><br>표시 금액은 이 구간의 가장 낮은 금액입니다";
+    if(bd.min!==bd.max){ rangeTxt += " (같은 구간에서 "+fmtKR(bd.min)+" ~ "+fmtKR(bd.max)+", 동·호에 따라 다름)"; }
     document.getElementById("q-range").innerHTML = rangeTxt;
 
     document.getElementById("p-dep2").textContent = fmtKR(c.dep2);
