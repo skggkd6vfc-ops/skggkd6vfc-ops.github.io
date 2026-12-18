@@ -563,6 +563,20 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
 .foot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .drawer-note { margin: 0; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.4; }
 
+/* copy text panel (fallback when clipboard is unavailable, e.g. in-app screen) */
+.copy-card { max-width: 560px; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+.copy-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.copy-head h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+.copy-body { padding: 14px 16px 4px; display: flex; flex-direction: column; gap: 10px; }
+.copy-help { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.copy-box {
+  width: 100%; min-height: 220px; max-height: 46dvh; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--paper-2); color: var(--ink); font-family: inherit; font-size: 14px; line-height: 1.55;
+  padding: 12px; resize: vertical; user-select: text; -webkit-user-select: text;
+}
+.copy-box:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
+.copy-actions { display: flex; gap: 8px; }
+
 /* toast */
 .toast {
   position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); z-index: 90;
@@ -793,6 +807,25 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
   </section>
 </div>
 
+<!-- ============ COPY TEXT PANEL (fallback) ============ -->
+<div class="overlay modal-ov" id="copyOverlay" hidden>
+  <div class="modal-card copy-card" role="dialog" aria-modal="true" aria-labelledby="copyTitle" id="copyCard">
+    <div class="copy-head">
+      <h2 id="copyTitle">복사용 텍스트</h2>
+      <button class="icon-btn" type="button" id="copyClose" aria-label="복사용 텍스트 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="copy-body">
+      <p class="copy-help" id="copyHelp">아래 내용을 길게 눌러 전체 선택 후 복사해 주세요.</p>
+      <textarea id="copyBox" class="copy-box" readonly rows="12" aria-label="복사할 텍스트"></textarea>
+      <div class="copy-actions">
+        <button class="btn btn-gold btn-block" type="button" id="copySelectAll">전체 선택</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -919,6 +952,28 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
       document.body.removeChild(ta);
       return ok;
     } catch (e) { return false; }
+  }
+
+  /* ---------- copy panel (shown when the clipboard cannot be used) ---------- */
+  let copyReturnFocus = null;
+  function showCopyPanel(title, text, help) {
+    copyReturnFocus = document.activeElement;
+    $('#copyTitle').textContent = title || '복사용 텍스트';
+    $('#copyHelp').textContent = help || '아래 내용을 길게 눌러 전체 선택 후 복사해 주세요.';
+    const box = $('#copyBox');
+    box.value = text;
+    $('#copyOverlay').hidden = false;
+    lockScroll();
+    setTimeout(() => {
+      try { box.focus(); box.select(); box.setSelectionRange(0, box.value.length); } catch (e) {}
+    }, 40);
+  }
+  function closeCopyPanel() {
+    if ($('#copyOverlay').hidden) return;
+    $('#copyOverlay').hidden = true;
+    unlockScrollIfNone();
+    if (copyReturnFocus && typeof copyReturnFocus.focus === 'function') copyReturnFocus.focus();
+    copyReturnFocus = null;
   }
 
   /* ---------- cart model ---------- */
@@ -1365,7 +1420,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     document.body.style.overflow = 'hidden';
   }
   function unlockScrollIfNone() {
-    if ($('#cartOverlay').hidden && $('#detailOverlay').hidden) {
+    if ($('#cartOverlay').hidden && $('#detailOverlay').hidden && $('#copyOverlay').hidden) {
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     }
@@ -1451,31 +1506,54 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     // copy quote
     $('#copyQuote').addEventListener('click', async () => {
       if (!getLines().length) { toast('장바구니가 비어 있어요'); return; }
-      const ok = await copyText(buildQuoteText());
-      toast(ok
-        ? '견적/발주서를 복사했어요. 문자·카톡에 붙여넣어 보내세요.'
-        : '복사에 실패했어요. 화면을 길게 눌러 복사해 주세요.');
+      const text = buildQuoteText();
+      const ok = await copyText(text);
+      if (ok) {
+        toast('견적/발주서를 복사했어요. 문자·카톡에 붙여넣어 보내세요.');
+      } else {
+        showCopyPanel('견적/발주서 복사용 텍스트', text, '이 화면에서는 자동 복사가 지원되지 않아요. 아래 상자를 길게 눌러 전체 선택 후 복사해 주세요.');
+      }
     });
 
     // sms: copy the quote as a fallback while opening the SMS app
-    $('#smsOrder').addEventListener('click', () => {
-      if (!getLines().length) return;
-      updateSmsLink();
-      copyText(buildQuoteText()).catch(() => {});
+    const smsEl = $('#smsOrder');
+    if (smsEl) {
+      smsEl.addEventListener('click', () => {
+        if (!getLines().length) return;
+        updateSmsLink();
+        copyText(buildQuoteText()).catch(() => {});
+      });
+    }
+
+    // copy panel controls
+    $('#copyClose').addEventListener('click', closeCopyPanel);
+    $('#copyOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeCopyPanel(); });
+    $('#copySelectAll').addEventListener('click', () => {
+      const box = $('#copyBox');
+      box.focus();
+      box.select();
+      try { box.setSelectionRange(0, box.value.length); } catch (e) {}
+      toast('전체 선택했어요. 길게 누르거나 복사해서 사용해 주세요.');
     });
 
     // copy account (multiple buttons)
     document.addEventListener('click', async e => {
       const btn = e.target.closest('[data-copy-account]');
       if (!btn) return;
-      const ok = await copyText('토스뱅크 1000-0113-5813 (예금주: 장지웅 (이로운컴퍼니))');
-      toast(ok ? '입금 계좌를 복사했어요: 토스뱅크 1000-0113-5813' : '복사에 실패했어요. 계좌번호 1000-0113-5813');
+      const text = '토스뱅크 1000-0113-5813 (예금주: 장지웅 (이로운컴퍼니))';
+      const ok = await copyText(text);
+      if (ok) {
+        toast('입금 계좌를 복사했어요: 토스뱅크 1000-0113-5813');
+      } else {
+        showCopyPanel('입금 계좌', text, '계좌번호를 길게 눌러 전체 선택 후 복사해 주세요.');
+      }
     });
 
     // ESC closes top overlay
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
-      if (!$('#detailOverlay').hidden) closeDetail();
+      if (!$('#copyOverlay').hidden) closeCopyPanel();
+      else if (!$('#detailOverlay').hidden) closeDetail();
       else if (!$('#cartOverlay').hidden) closeCart();
     });
 
@@ -1483,7 +1561,8 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     document.addEventListener('keydown', e => {
       if (e.key !== 'Tab') return;
       let root = null;
-      if (!$('#detailOverlay').hidden) root = $('#detailCard');
+      if (!$('#copyOverlay').hidden) root = $('#copyCard');
+      else if (!$('#detailOverlay').hidden) root = $('#detailCard');
       else if (!$('#cartOverlay').hidden) root = $('#cartDrawer');
       if (!root) return;
       const focusables = $$('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])', root)
