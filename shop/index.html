@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#17233D">
 <meta name="color-scheme" content="light dark">
 <title>이로운컴퍼니 홍보품 도매몰</title>
-<meta name="description" content="이로운컴퍼니 고객홍보품 도매몰. 인덱스도마 4P 세트 11,300원, 법랑냄비 3종 세트 17,800원, 호텔식 차렵이불 19,900원 (VAT 포함). 박스단위·낱개 주문과 견적/발주서 자동 계산. 발주·상담 장보윤 실장 010-8236-5653.">
+<meta name="description" content="이로운컴퍼니 고객홍보품 도매몰. 인덱스도마 4P 세트 11,300원, 법랑냄비 3종 세트 17,800원, 호텔식 차렵이불 19,900원. 박스단위 주문과 견적/발주서 자동 계산. 발주·상담 장보윤 실장 010-8236-5653.">
 <meta name="keywords" content="이로운컴퍼니, 홍보품 도매, 고객홍보품, 판촉물, 도매몰, 박스단위 공급, 인덱스도마, 법랑냄비, 차렵이불">
 <link rel="canonical" href="https://skggkd6vfc-ops.github.io/shop/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="이로운컴퍼니 홍보품 도매몰">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="이로운컴퍼니 홍보품 도매몰 | 고객홍보품 도매 공급">
-<meta property="og:description" content="소비자가 대비 최대 73% 도매 공급가 (VAT 포함). 인덱스도마 4P 세트 11,300원 · 법랑냄비 3종 세트 17,800원 · 호텔식 차렵이불 19,900원. 박스/낱개 주문, 견적서 자동 계산.">
+<meta property="og:description" content="소비자가 대비 최대 73% 도매 공급가. 인덱스도마 4P 세트 11,300원 · 법랑냄비 3종 세트 17,800원 · 호텔식 차렵이불 19,900원. 박스단위 주문, 견적서 자동 계산.">
 <meta property="og:url" content="https://skggkd6vfc-ops.github.io/shop/">
 <meta property="og:image" content="https://skggkd6vfc-ops.github.io/shop/images/index-board.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
   "name": "이로운컴퍼니 홍보품 도매몰",
   "alternateName": "EROWOON COMPANY",
   "url": "https://skggkd6vfc-ops.github.io/shop/",
-  "description": "이로운컴퍼니 고객홍보품·판촉물 도매 공급몰. 박스단위·낱개 주문, 견적/발주서 자동 계산.",
+  "description": "이로운컴퍼니 고객홍보품·판촉물 도매 공급몰. 박스단위 주문, 견적/발주서 자동 계산.",
   "telephone": "+82-10-8236-5653",
   "address": { "@type": "PostalAddress", "addressCountry": "KR" },
   "contactPoint": {
@@ -219,7 +219,7 @@ img { max-width: 100%; }
 .btn-block { width: 100%; }
 @media (hover: hover) {
   .btn:hover { filter: brightness(1.06); }
-  .cat-chip:hover, .unit-toggle button:hover, .icon-btn:hover, .btn-detail:hover { border-color: var(--gold); }
+  .cat-chip:hover, .icon-btn:hover, .btn-detail:hover { border-color: var(--gold); }
 }
 
 /* ---------- hero quick card ---------- */
@@ -308,7 +308,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
 .supply { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; }
 .supply-label { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
 .supply-price { font-size: 25px; font-weight: 800; color: var(--price); letter-spacing: -.02em; line-height: 1.2; }
-.vat { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.ea-note { font-size: 11.5px; font-weight: 700; color: var(--muted); }
 @media (min-width: 700px) {
   .card-top { flex-direction: column; gap: 12px; }
   .card-media { flex: none; width: 100%; aspect-ratio: 645 / 680; }
@@ -321,19 +321,11 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
   border-radius: 10px; padding: 8px 10px;
 }
 .box-info b { color: var(--ink); font-weight: 800; }
-.unit-toggle {
-  display: flex; background: var(--paper-2); border: 1px solid var(--line);
-  border-radius: 12px; padding: 3px; gap: 3px; min-width: 0;
-}
-.unit-toggle button {
-  flex: 1; min-width: 0; min-height: 50px; border: 0; background: transparent;
-  color: var(--ink-2); font-weight: 700; font-size: 14px; border-radius: 9px;
-  cursor: pointer; padding: 4px 6px; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 1px; line-height: 1.2;
-}
-.unit-toggle button span { font-weight: 800; }
-.unit-toggle button small { font-size: 11.5px; font-weight: 600; opacity: .82; }
-.unit-toggle button[aria-pressed="true"] { background: var(--navy); color: var(--navy-ink); box-shadow: var(--shadow-sm); }
+.card-qty-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-qty-row .qty-label { font-size: 14px; font-weight: 800; color: var(--ink-2); }
+.card-qty-row .stepper { border-radius: 10px; }
+.card-qty-row .stepper button { width: 42px; height: 42px; font-size: 20px; }
+.card-qty-row .stepper .qty-val { min-width: 34px; font-size: 16px; }
 .card-actions { display: flex; gap: 8px; }
 .btn-add {
   flex: 1; min-height: 50px; border-radius: 12px; border: 0;
@@ -372,7 +364,6 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
 .notice-card h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -.01em; }
 .notice-card p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
 .notice-card b { color: var(--ink); font-weight: 800; }
-.notice-vat { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 
 /* ---------- footer ---------- */
 .site-footer { background: var(--navy); color: #D9D2C4; border-top: 3px solid var(--gold); }
@@ -620,11 +611,10 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     <div>
       <p class="hero-eyebrow">고객홍보품 · 판촉물 도매 공급</p>
       <h1 id="heroTitle">이로운컴퍼니<br>홍보품 도매몰</h1>
-      <p class="hero-lead">소비자가 대비 <b>최대 73% 도매 공급가</b> · VAT 포함<br>박스단위 공급부터 낱개 주문까지, 견적·발주서를 자동으로 계산해 드립니다.</p>
+      <p class="hero-lead">소비자가 대비 <b>최대 73% 도매 공급가</b><br>박스단위로 공급하며, 견적·발주서를 자동으로 계산해 드립니다.</p>
       <ul class="hero-chips" aria-label="공급 특징">
         <li class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>박스단위 공급</li>
-        <li class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>낱개 주문 가능</li>
-        <li class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h11v11H3z"/><path d="M14 9h4l3 3v4h-7V9z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>VAT 포함 금액</li>
+        <li class="hero-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h11v11H3z"/><path d="M14 9h4l3 3v4h-7V9z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>박스당 택배비 5,500원</li>
       </ul>
     </div>
 
@@ -668,15 +658,14 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
         <p>상품별 박스입수 단위로 공급합니다. 박스단위 주문 시 <b>1박스당 택배비 5,500원</b>이 적용됩니다.</p>
       </div>
       <div class="notice-card">
-        <h3>낱개 주문도 가능</h3>
-        <p>소량 테스트 발주도 가능합니다. 낱개 주문 시 <b>개당 택배비 5,500원</b>이 적용됩니다.</p>
+        <h3>배송비 안내</h3>
+        <p>모든 주문은 박스 단위로 발송됩니다. <b>1박스당 택배비 5,500원</b>이 적용됩니다.</p>
       </div>
       <div class="notice-card">
         <h3>입금 · 발주 문의</h3>
         <p>입금 계좌 <b>토스뱅크 1000-0113-5813</b> (예금주 장지웅 (이로운컴퍼니))<br>발주/상담 <b>장보윤 실장 · <a href="tel:010-8236-5653">010-8236-5653</a></b></p>
       </div>
     </div>
-    <p class="notice-vat">※ 모든 금액은 VAT 포함 금액입니다.</p>
   </section>
 </main>
 
@@ -694,7 +683,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
       <div><dt>발주·상담</dt><dd>장보윤 실장 · <a href="tel:010-8236-5653">010-8236-5653</a></dd></div>
       <div><dt>입금 계좌</dt><dd>토스뱅크 1000-0113-5813 · 예금주 장지웅 (이로운컴퍼니)</dd></div>
     </dl>
-    <p class="footer-note">© 2026 EROWOON COMPANY. 모든 금액은 VAT 포함 금액입니다.</p>
+    <p class="footer-note">© 2026 EROWOON COMPANY.</p>
   </div>
 </footer>
 
@@ -741,7 +730,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 2-1.6L22 7H6"/></svg>
         </span>
         <h3>장바구니가 비어 있어요</h3>
-        <p>상품 카드에서 <b>박스</b> 또는 <b>낱개</b>를 골라 담으면<br>상품 금액·예상 배송비·총 합계를 자동으로 계산해 드립니다.</p>
+        <p>상품 카드에서 <b>박스 수량</b>을 정해 담으면<br>상품 금액·예상 배송비·총 합계를 자동으로 계산해 드립니다.</p>
         <button class="btn btn-navy" type="button" id="emptyGoShop">상품 보러 가기</button>
       </div>
 
@@ -752,7 +741,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
           <div class="sum-row"><span>상품 합계</span><b id="sumGoods">0원</b></div>
           <div class="sum-row"><span>예상 배송비</span><b id="sumShip">0원</b></div>
           <p class="sum-detail" id="sumShipDetail"></p>
-          <div class="sum-total"><span>총 합계 <small>VAT 포함</small></span><strong id="sumTotal">0원</strong></div>
+          <div class="sum-total"><span>총 합계</span><strong id="sumTotal">0원</strong></div>
         </section>
 
         <section class="form-card" aria-labelledby="formTitle">
@@ -802,7 +791,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
         </div>
         <button class="btn-copy" type="button" data-copy-account aria-label="입금 계좌 복사">계좌 복사</button>
       </div>
-      <p class="drawer-note">발주/상담 장보윤 실장 · 010-8236-5653 · 모든 금액 VAT 포함</p>
+      <p class="drawer-note">발주/상담 장보윤 실장 · 010-8236-5653</p>
     </footer>
   </section>
 </div>
@@ -838,8 +827,8 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
      · category      : '주방·생활용품' | '침구·리빙' | '분양·판촉 사은품'
      · name          : 상품명
      · tagline       : 한 줄 소개
-     · consumePrice  : 소비자가 (원, VAT 포함)
-     · supplyPrice   : 도매 공급가 (원, VAT 포함, 1ea 기준)
+     · consumePrice  : 소비자가 (원)
+     · supplyPrice   : 도매 공급가 (원, 1ea 기준)
      · boxQty        : 박스입수 (ea)
      · image         : images/ 폴더 안의 파일 경로
      ========================================================= */
@@ -883,7 +872,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     { id: '분양·판촉 사은품', label: '분양·판촉 사은품(준비중)', soon: true }
   ];
 
-  const SHIPPING_FEE = 5500;       // 박스 1박스당 / 낱개 1개당 택배비 (VAT 포함)
+  const SHIPPING_FEE = 5500;       // 박스 1박스당 택배비
   const PHONE_DISPLAY = '010-8236-5653';
   const PHONE_LINK = 'tel:010-8236-5653';
   const SMS_BASE = 'sms:010-8236-5653';
@@ -892,7 +881,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
   const CONTACT = '장보윤 실장 · 010-8236-5653';
 
   const STORE_PREFIX = 'erowoon-shop-v1:';
-  const CART_PREFIX = STORE_PREFIX + 'cart:';        // + productId + ':' + unit
+  const CART_PREFIX = STORE_PREFIX + 'cart:';        // + productId + ':box'
   const ORDER_KEYS = {
     name: STORE_PREFIX + 'order:name',
     phone: STORE_PREFIX + 'order:phone',
@@ -900,12 +889,11 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     memo: STORE_PREFIX + 'order:memo'
   };
 
-  const UNITS = ['box', 'ea'];
   const state = {
     category: 'all',
-    cardUnit: {},          // { productId: 'box' | 'ea' }
-    detail: null,          // { productId, unit, qty }
-    cart: new Map()        // 'productId|unit' -> qty
+    cardQty: {},           // { productId: 박스 수량 }
+    detail: null,          // { productId, qty } (박스 수량)
+    cart: new Map()        // productId -> 박스 수량
   };
 
   /* ---------- helpers ---------- */
@@ -977,22 +965,19 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
   }
 
   /* ---------- cart model ---------- */
-  function lineKey(productId, unit) { return productId + '|' + unit; }
-  function storageKey(productId, unit) { return CART_PREFIX + productId + ':' + unit; }
+  function storageKey(productId) { return CART_PREFIX + productId + ':box'; }
 
   function loadCart() {
     state.cart.clear();
     PRODUCTS.forEach(p => {
-      UNITS.forEach(u => {
-        const raw = storeGet(storageKey(p.id, u));
-        const q = parseInt(raw, 10);
-        if (Number.isFinite(q) && q > 0) state.cart.set(lineKey(p.id, u), Math.min(q, 9999));
-      });
+      const raw = storeGet(storageKey(p.id));
+      const q = parseInt(raw, 10);
+      if (Number.isFinite(q) && q > 0) state.cart.set(p.id, Math.min(q, 9999));
     });
   }
 
-  function persistLine(productId, unit, qty) {
-    const key = storageKey(productId, unit);
+  function persistLine(productId, qty) {
+    const key = storageKey(productId);
     if (qty > 0) storeSet(key, String(qty));
     else storeRemove(key);
   }
@@ -1000,45 +985,34 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
   function getLines() {
     const lines = [];
     PRODUCTS.forEach(p => {
-      UNITS.forEach(u => {
-        const qty = state.cart.get(lineKey(p.id, u));
-        if (qty > 0) lines.push({ product: p, unit: u, qty: qty, key: lineKey(p.id, u) });
-      });
+      const qty = state.cart.get(p.id);
+      if (qty > 0) lines.push({ product: p, qty: qty, key: p.id });
     });
     return lines;
   }
 
-  function addToCart(productId, unit, qty) {
-    const key = lineKey(productId, unit);
-    const next = Math.min((state.cart.get(key) || 0) + qty, 9999);
-    state.cart.set(key, next);
-    persistLine(productId, unit, next);
+  function addToCart(productId, qty) {
+    const next = Math.min((state.cart.get(productId) || 0) + qty, 9999);
+    state.cart.set(productId, next);
+    persistLine(productId, next);
     refreshCartUI(true);
   }
 
-  function setLineQty(productId, unit, qty) {
-    const key = lineKey(productId, unit);
-    if (qty <= 0) state.cart.delete(key);
-    else state.cart.set(key, Math.min(qty, 9999));
-    persistLine(productId, unit, qty);
+  function setLineQty(productId, qty) {
+    if (qty <= 0) state.cart.delete(productId);
+    else state.cart.set(productId, Math.min(qty, 9999));
+    persistLine(productId, qty);
     refreshCartUI(false);
   }
 
   function computeTotals() {
-    const t = { goods: 0, shipping: 0, total: 0, boxCount: 0, eaCount: 0, lineCount: 0, unitCount: 0 };
+    const t = { goods: 0, shipping: 0, total: 0, boxCount: 0, lineCount: 0, unitCount: 0 };
     getLines().forEach(l => {
       const p = l.product;
-      if (l.unit === 'box') {
-        t.goods += l.qty * p.boxQty * p.supplyPrice;
-        t.shipping += l.qty * SHIPPING_FEE;
-        t.boxCount += l.qty;
-        t.unitCount += l.qty * p.boxQty;
-      } else {
-        t.goods += l.qty * p.supplyPrice;
-        t.shipping += l.qty * SHIPPING_FEE;
-        t.eaCount += l.qty;
-        t.unitCount += l.qty;
-      }
+      t.goods += l.qty * p.boxQty * p.supplyPrice;
+      t.shipping += l.qty * SHIPPING_FEE;
+      t.boxCount += l.qty;
+      t.unitCount += l.qty * p.boxQty;
       t.lineCount += 1;
     });
     t.total = t.goods + t.shipping;
@@ -1058,14 +1032,6 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
   }
 
   /* ---------- product cards ---------- */
-  function unitToggleHTML(p, active) {
-    const boxPrice = p.boxQty * p.supplyPrice;
-    return '<div class="unit-toggle" role="group" aria-label="' + esc(p.name) + ' 주문 단위">' +
-      '<button type="button" data-unit="box" aria-pressed="' + (active === 'box') + '"><span>박스 주문</span><small>' + won(boxPrice) + ' / ' + p.boxQty + 'ea</small></button>' +
-      '<button type="button" data-unit="ea" aria-pressed="' + (active === 'ea') + '"><span>낱개 주문</span><small>' + won(p.supplyPrice) + ' / 1ea</small></button>' +
-      '</div>';
-  }
-
   function renderProducts() {
     const grid = $('#productGrid');
     const cat = state.category;
@@ -1090,7 +1056,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     grid.innerHTML = items.map(p => {
       const rate = roundRate(p.consumePrice, p.supplyPrice);
       const boxPrice = p.boxQty * p.supplyPrice;
-      const unit = state.cardUnit[p.id] || 'box';
+      const cardQty = state.cardQty[p.id] || 1;
       return '<article class="card" data-id="' + esc(p.id) + '">' +
         '<div class="card-top">' +
           '<button class="card-media" type="button" data-open-detail="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 상세 보기">' +
@@ -1103,16 +1069,23 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
             '<p class="card-tag">' + esc(p.tagline) + '</p>' +
             '<div class="card-pricing">' +
               '<span class="consume">소비자가 <s>' + won(p.consumePrice) + '</s></span>' +
-              '<span class="supply"><span class="supply-label">도매 공급가</span> <strong class="supply-price">' + won(p.supplyPrice) + '</strong> <span class="vat">VAT 포함</span></span>' +
+              '<span class="supply"><span class="supply-label">박스 공급가</span> <strong class="supply-price">' + won(boxPrice) + '</strong> <span class="ea-note">1박스 ' + p.boxQty + 'ea</span></span>' +
             '</div>' +
           '</div>' +
         '</div>' +
-        '<p class="box-info">박스입수 <b>' + p.boxQty + 'ea</b> · 박스당 <b>' + won(boxPrice) + '</b> <span class="vat">(1ea ' + won(p.supplyPrice) + ')</span></p>' +
-        unitToggleHTML(p, unit) +
+        '<p class="box-info">박스입수 <b>' + p.boxQty + 'ea</b> · 박스당 <b>' + won(boxPrice) + '</b> <span class="ea-note">(1ea ' + won(p.supplyPrice) + ')</span></p>' +
+        '<div class="card-qty-row">' +
+          '<span class="qty-label">박스 수량</span>' +
+          '<div class="stepper" role="group" aria-label="' + esc(p.name) + ' 박스 수량">' +
+            '<button type="button" data-card-step="-1" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 박스 수량 빼기"' + (cardQty <= 1 ? ' disabled' : '') + '>−</button>' +
+            '<span class="qty-val" data-card-qty="' + esc(p.id) + '" aria-live="polite">' + cardQty + '</span>' +
+            '<button type="button" data-card-step="1" data-id="' + esc(p.id) + '" aria-label="' + esc(p.name) + ' 박스 수량 더하기">+</button>' +
+          '</div>' +
+        '</div>' +
         '<div class="card-actions">' +
           '<button class="btn-add" type="button" data-add-card="' + esc(p.id) + '">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' +
-            '장바구니 담기</button>' +
+            '박스 담기</button>' +
           '<button class="btn-detail" type="button" data-open-detail="' + esc(p.id) + '">상세</button>' +
         '</div>' +
       '</article>';
@@ -1127,7 +1100,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     badge.textContent = String(t.lineCount);
     $('#cartBarTotal').textContent = t.total > 0 ? won(t.total) : '0원';
     $('#cartBarLabel').textContent = t.lineCount
-      ? '총 ' + t.lineCount + '품목 · VAT 포함'
+      ? '총 ' + t.lineCount + '품목'
       : '장바구니가 비어 있어요';
 
     if (bump) {
@@ -1149,23 +1122,18 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     $('#onlyWithItems').style.display = has ? 'flex' : 'none';
 
     $('#cartHeadSub').textContent = has
-      ? '총 ' + t.lineCount + '품목 · 총 ' + won(t.total) + ' (VAT 포함)'
+      ? '총 ' + t.lineCount + '품목 · 총 ' + won(t.total)
       : '담긴 상품이 없습니다';
 
     if (!has) return;
 
     $('#cartLines').innerHTML = lines.map(l => {
       const p = l.product;
-      const isBox = l.unit === 'box';
-      const unitPrice = isBox ? p.supplyPrice * p.boxQty : p.supplyPrice;
+      const unitPrice = p.supplyPrice * p.boxQty;
       const lineGoods = unitPrice * l.qty;
       const lineShip = l.qty * SHIPPING_FEE;
-      const unitLabel = isBox
-        ? '박스 주문 · 1박스 = ' + p.boxQty + 'ea'
-        : '낱개 주문 · 1개 단위';
-      const unitDetail = isBox
-        ? '박스당 ' + won(unitPrice) + ' (1ea ' + won(p.supplyPrice) + ')'
-        : '1개당 ' + won(unitPrice);
+      const unitLabel = '박스 주문 · 1박스 = ' + p.boxQty + 'ea';
+      const unitDetail = '박스당 ' + won(unitPrice) + ' (1ea ' + won(p.supplyPrice) + ')';
       return '<li class="cart-line" data-key="' + esc(l.key) + '">' +
         '<div class="cl-top">' +
           '<div><p class="cl-name">' + esc(p.name) + '</p><span class="cl-unit">' + unitLabel + '</span></div>' +
@@ -1186,10 +1154,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
 
     $('#sumGoods').textContent = won(t.goods);
     $('#sumShip').textContent = won(t.shipping);
-    const shipParts = [];
-    if (t.boxCount) shipParts.push('박스 ' + t.boxCount + '개 × 5,500원');
-    if (t.eaCount) shipParts.push('낱개 ' + t.eaCount + '개 × 5,500원');
-    $('#sumShipDetail').textContent = shipParts.join(' + ');
+    $('#sumShipDetail').textContent = t.boxCount ? '박스 ' + t.boxCount + '개 × 5,500원' : '';
     $('#sumTotal').textContent = won(t.total);
 
     updateSmsLink();
@@ -1239,22 +1204,14 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     out.push('');
     lines.forEach((l, i) => {
       const p = l.product;
-      if (l.unit === 'box') {
-        const boxPrice = p.supplyPrice * p.boxQty;
-        out.push((i + 1) + '. ' + p.name + ' — 박스 주문 (1박스 = ' + p.boxQty + 'ea) × ' + l.qty + '박스');
-        out.push('   박스 공급가 ' + won(boxPrice) + ' (1ea ' + won(p.supplyPrice) + ') → 금액 ' + won(boxPrice * l.qty));
-      } else {
-        out.push((i + 1) + '. ' + p.name + ' — 낱개 주문 × ' + l.qty + '개');
-        out.push('   1개 공급가 ' + won(p.supplyPrice) + ' → 금액 ' + won(p.supplyPrice * l.qty));
-      }
+      const boxPrice = p.supplyPrice * p.boxQty;
+      out.push((i + 1) + '. ' + p.name + ' — 박스 주문 (1박스 = ' + p.boxQty + 'ea) × ' + l.qty + '박스');
+      out.push('   박스 공급가 ' + won(boxPrice) + ' (1ea ' + won(p.supplyPrice) + ') → 금액 ' + won(boxPrice * l.qty));
     });
     out.push('');
     out.push('상품 합계: ' + won(t.goods));
-    const shipParts = [];
-    if (t.boxCount) shipParts.push('박스 ' + t.boxCount + '개 × 5,500원');
-    if (t.eaCount) shipParts.push('낱개 ' + t.eaCount + '개 × 5,500원');
-    out.push('예상 배송비: ' + won(t.shipping) + (shipParts.length ? ' (' + shipParts.join(' + ') + ')' : ''));
-    out.push('총 합계 (VAT 포함): ' + won(t.total));
+    out.push('예상 배송비: ' + won(t.shipping) + (t.boxCount ? ' (박스 ' + t.boxCount + '개 × 5,500원)' : ''));
+    out.push('총 합계: ' + won(t.total));
     out.push('');
     out.push('— 주문자 정보 —');
     out.push('주문자/담당자: ' + (info.name || '(미입력)'));
@@ -1264,7 +1221,6 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     out.push('');
     out.push('입금 계좌: 토스뱅크 1000-0113-5813 · 예금주 장지웅 (이로운컴퍼니)');
     out.push('발주/상담: ' + CONTACT);
-    out.push('※ 모든 금액은 VAT 포함 금액입니다.');
     return out.join('\n');
   }
 
@@ -1286,7 +1242,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
   function openDetail(productId) {
     const p = productById(productId);
     if (!p) return;
-    state.detail = { productId: productId, unit: state.cardUnit[productId] || 'box', qty: 1 };
+    state.detail = { productId: productId, qty: 1 };
     lastFocus = document.activeElement;
     renderDetail();
     const ov = $('#detailOverlay');
@@ -1313,14 +1269,13 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
           '<p class="detail-tag">' + esc(p.tagline) + '</p>' +
           '<div class="detail-pricebox">' +
             '<span class="detail-consume">소비자가 <s>' + won(p.consumePrice) + '</s></span>' +
-            '<span class="detail-supply"><span class="lbl">도매 공급가</span><strong>' + won(p.supplyPrice) + '</strong><span class="vat">VAT 포함 / 1ea</span></span>' +
+            '<span class="detail-supply"><span class="lbl">박스 공급가</span><strong>' + won(boxPrice) + '</strong><span class="ea-note">1박스 ' + p.boxQty + 'ea · 1ea ' + won(p.supplyPrice) + '</span></span>' +
             '<span class="detail-discount">소비자가 대비 약 ' + rate + '% 할인</span>' +
           '</div>' +
           '<dl class="spec-list">' +
             '<div><dt>박스입수</dt><dd>' + p.boxQty + 'ea / 박스</dd></div>' +
-            '<div><dt>낱개 공급가</dt><dd>' + won(p.supplyPrice) + '</dd></div>' +
             '<div><dt>박스 공급가</dt><dd>' + won(boxPrice) + '</dd></div>' +
-            '<div><dt>예상 택배비</dt><dd>박스 1개당 5,500원 · 낱개 1개당 5,500원</dd></div>' +
+            '<div><dt>예상 택배비</dt><dd>1박스당 5,500원</dd></div>' +
           '</dl>' +
           '<ul class="detail-points">' +
             '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>소비자가 대비 높은 가격 경쟁력</li>' +
@@ -1328,9 +1283,8 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
             '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>프로모션 / 특판 제안에 적합</li>' +
           '</ul>' +
           '<div class="detail-order">' +
-            unitToggleHTML(p, d.unit) +
             '<div class="qty-row">' +
-              '<span class="qty-label">수량</span>' +
+              '<span class="qty-label">박스 수량</span>' +
               '<div class="stepper" role="group" aria-label="수량 조절">' +
                 '<button type="button" id="detailMinus" aria-label="수량 빼기">−</button>' +
                 '<span class="qty-val" id="detailQty" aria-live="polite">1</span>' +
@@ -1338,20 +1292,13 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
               '</div>' +
             '</div>' +
             '<p class="detail-estimate" id="detailEstimate"></p>' +
-            '<button class="btn btn-gold btn-block" type="button" id="detailAdd">장바구니 담기</button>' +
+            '<button class="btn btn-gold btn-block" type="button" id="detailAdd">박스 담기</button>' +
           '</div>' +
         '</div>' +
       '</div>';
 
     updateDetailUI();
     // detail modal listeners (buttons are rebuilt on each open)
-    $$('#detailContent .unit-toggle button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.detail.unit = btn.getAttribute('data-unit');
-        $$('#detailContent .unit-toggle button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        updateDetailUI();
-      });
-    });
     $('#detailMinus').addEventListener('click', () => {
       state.detail.qty = Math.max(1, state.detail.qty - 1);
       updateDetailUI();
@@ -1363,10 +1310,9 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     $('#detailAdd').addEventListener('click', () => {
       const dd = state.detail;
       const pp = productById(dd.productId);
-      addToCart(dd.productId, dd.unit, dd.qty);
+      addToCart(dd.productId, dd.qty);
       closeDetail();
-      const unitText = dd.unit === 'box' ? '박스 ' + dd.qty + '개' : '낱개 ' + dd.qty + '개';
-      toast(pp.name + ' · ' + unitText + '를 장바구니에 담았어요');
+      toast(pp.name + ' · 박스 ' + dd.qty + '개(' + (dd.qty * pp.boxQty) + 'ea)를 장바구니에 담았어요');
     });
   }
 
@@ -1376,18 +1322,11 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
     const p = productById(d.productId);
     $('#detailQty').textContent = String(d.qty);
     $('#detailMinus').disabled = d.qty <= 1;
-    let goods, ship, unitText;
-    if (d.unit === 'box') {
-      goods = d.qty * p.boxQty * p.supplyPrice;
-      ship = d.qty * SHIPPING_FEE;
-      unitText = '박스 ' + d.qty + '개(' + (d.qty * p.boxQty) + 'ea)';
-    } else {
-      goods = d.qty * p.supplyPrice;
-      ship = d.qty * SHIPPING_FEE;
-      unitText = '낱개 ' + d.qty + '개';
-    }
+    const goods = d.qty * p.boxQty * p.supplyPrice;
+    const ship = d.qty * SHIPPING_FEE;
+    const unitText = '박스 ' + d.qty + '개(' + (d.qty * p.boxQty) + 'ea)';
     $('#detailEstimate').innerHTML =
-      unitText + ' · 상품 ' + won(goods) + ' + 택배비 ' + won(ship) + ' = <b>' + won(goods + ship) + '</b> <span class="vat">(VAT 포함)</span>';
+      unitText + ' · 상품 ' + won(goods) + ' + 택배비 ' + won(ship) + ' = <b>' + won(goods + ship) + '</b>';
   }
 
   function closeDetail() {
@@ -1439,12 +1378,17 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
 
     // product grid (delegated)
     $('#productGrid').addEventListener('click', e => {
-      const unitBtn = e.target.closest('.card .unit-toggle button');
-      if (unitBtn) {
-        const card = unitBtn.closest('.card');
-        const id = card.getAttribute('data-id');
-        state.cardUnit[id] = unitBtn.getAttribute('data-unit');
-        $$('.unit-toggle button', card).forEach(b => b.setAttribute('aria-pressed', String(b === unitBtn)));
+      const stepBtn = e.target.closest('[data-card-step]');
+      if (stepBtn) {
+        const card = stepBtn.closest('.card');
+        const id = stepBtn.getAttribute('data-id');
+        const step = parseInt(stepBtn.getAttribute('data-card-step'), 10);
+        const next = Math.max(1, Math.min(9999, (state.cardQty[id] || 1) + step));
+        state.cardQty[id] = next;
+        const val = $('[data-card-qty]', card);
+        if (val) val.textContent = String(next);
+        const minus = $('[data-card-step="-1"]', card);
+        if (minus) minus.disabled = next <= 1;
         return;
       }
       const openBtn = e.target.closest('[data-open-detail]');
@@ -1456,10 +1400,9 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
       if (addBtn) {
         const id = addBtn.getAttribute('data-add-card');
         const p = productById(id);
-        const unit = state.cardUnit[id] || 'box';
-        addToCart(id, unit, 1);
-        const unitText = unit === 'box' ? '박스 1개(' + p.boxQty + 'ea)' : '낱개 1개';
-        toast(p.name + ' · ' + unitText + '를 장바구니에 담았어요');
+        const qty = state.cardQty[id] || 1;
+        addToCart(id, qty);
+        toast(p.name + ' · 박스 ' + qty + '개(' + (qty * p.boxQty) + 'ea)를 장바구니에 담았어요');
       }
     });
 
@@ -1484,9 +1427,8 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
         const step = parseInt(stepBtn.getAttribute('data-cart-step'), 10);
         const cur = state.cart.get(key) || 0;
         const next = cur + step;
-        const [pid, unit] = key.split('|');
         const focusKey = key, focusStep = step;
-        setLineQty(pid, unit, Math.max(0, next));
+        setLineQty(key, Math.max(0, next));
         // keep keyboard focus on the same stepper button after re-render
         const again = $('#cartLines [data-cart-step="' + focusStep + '"][data-key="' + focusKey + '"]');
         if (again && !again.disabled) again.focus();
@@ -1495,8 +1437,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 18px 16px calc(120px + e
       const delBtn = e.target.closest('[data-cart-del]');
       if (delBtn) {
         const key = delBtn.getAttribute('data-cart-del');
-        const [pid, unit] = key.split('|');
-        setLineQty(pid, unit, 0);
+        setLineQty(key, 0);
         toast('장바구니에서 삭제했어요');
         const closeBtn = $('#cartClose');
         if (closeBtn) closeBtn.focus();
