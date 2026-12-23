@@ -467,9 +467,7 @@
 
     renderer.setPixelRatio(LOW ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(w, h, false);
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMapping = THREE.NoToneMapping;
     renderer.shadowMap.enabled = !LOW;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.setClearColor(0x000000, 0);
@@ -520,9 +518,9 @@
     };
 
     /* ---------- lights ---------- */
-    var hemi = new THREE.HemisphereLight(0xc4d8f5, 0x1b2836, 0.92);
+    var hemi = new THREE.HemisphereLight(0xdce8f8, 0x1b2836, 0.56);
     scene.add(hemi);
-    var sun = new THREE.DirectionalLight(0xfff0d4, 1.2);
+    var sun = new THREE.DirectionalLight(0xfff1d8, 0.86);
     sun.position.set(site.cx - site.W * 0.85, site.hTop * 1.55 + 40, site.cz + site.D * 1.5);
     sun.target.position.set(site.cx, 0, site.cz);
     scene.add(sun); scene.add(sun.target);
@@ -535,7 +533,7 @@
     sun.shadow.mapSize.height = sun.shadow.mapSize.width;
     sun.shadow.bias = -0.0006;
     if ("normalBias" in sun.shadow) sun.shadow.normalBias = 0.03;
-    var fill = new THREE.DirectionalLight(0x93b4dd, 0.26);
+    var fill = new THREE.DirectionalLight(0x93b4dd, 0.22);
     fill.position.set(site.cx + site.W, site.hTop * 0.8, site.cz - site.D * 1.4);
     scene.add(fill);
 
@@ -758,7 +756,6 @@
       var tex = new THREE.CanvasTexture(cv);
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.ClampToEdgeWrapping;
-      tex.encoding = THREE.sRGBEncoding;
       tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1);
       return tex;
     }
@@ -919,17 +916,17 @@
       aspect = w / h;
       var rr = Math.sqrt(Math.pow(W * 0.5, 2) + Math.pow(D * 0.5, 2) + Math.pow(hTop * 0.56, 2));
       var rt = Math.sqrt(Math.pow(W * 0.5, 2) + Math.pow(D * 0.5, 2)) * 1.04;
-      var bT = [cx, hTop * 0.33, cz];
-      var bD = norm3([-0.34, 0.62, 1]);
-      var bDist = fitDist(rr, 0.9);
-      var fT = [cx, hTop * 0.44, cz];
-      var fD = norm3([0.0, 0.22, 1]);
+      var bT = [cx, hTop * 0.42, cz];
+      var bD = norm3([-0.32, 0.56, 1]);
+      var bDist = fitDist(rr, 1.02);
+      var fT = [cx, hTop * 0.46, cz];
+      var fD = norm3([0.0, 0.2, 1]);
       var tT = [cx, 0, cz];
       var tD = norm3([0, 1, 0.055]);
       poses = {
         bird: { tgt: bT, pos: addScaled(bT, bD, bDist) },
-        front: { tgt: fT, pos: addScaled(fT, fD, fitDist(rr, 0.93)) },
-        top: { tgt: tT, pos: addScaled(tT, tD, fitDist(rt, 0.96)) }
+        front: { tgt: fT, pos: addScaled(fT, fD, fitDist(rr, 0.98)) },
+        top: { tgt: tT, pos: addScaled(tT, tD, fitDist(rt, 0.98)) }
       };
       birdDist = bDist;
       controls.minDistance = bDist * 0.28;
