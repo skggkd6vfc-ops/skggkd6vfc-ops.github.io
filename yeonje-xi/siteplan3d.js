@@ -15,6 +15,18 @@
     ["https://unpkg.com/three@0.128.0/build/three.min.js",
      "https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"]
   ];
+  /* 이 스크립트와 같은 폴더의 vendor/ 를 먼저 사용 (same-origin) */
+  var SCRIPT_BASE = (function () {
+    var cs = document.currentScript;
+    if (!cs) {
+      var ss = document.getElementsByTagName("script");
+      for (var i = ss.length - 1; i >= 0; i--) {
+        if (/siteplan3d\.js(\?|$)/.test(ss[i].src || "")) { cs = ss[i]; break; }
+      }
+    }
+    if (!cs || !cs.src) return "";
+    return cs.src.replace(/siteplan3d\.js(\?.*)?$/, "");
+  })();
 
   /* ---------------- small helpers ---------------- */
   function rand(a, b, c) {
@@ -1074,34 +1086,39 @@
     requestAnimationFrame(loop);
   }
 
-  /* ---------------- loader ---------------- */
-  function loadScript(src, cb, err) {
+  /* ---------------- loader ----------------
+     vendor/(same-origin) → jsDelivr → unpkg 순서로 시도, 모두 실패하면 2D 폴백 */
+  function appendScript(src) {
     var s = document.createElement("script");
-    var done = false;
-    var t = setTimeout(function () { if (!done) { done = true; err(); } }, 9000);
     s.src = src; s.async = false;
-    s.onload = function () { if (done) return; done = true; clearTimeout(t); cb(); };
-    s.onerror = function () { if (done) return; done = true; clearTimeout(t); err(); };
     document.head.appendChild(s);
+  }
+  function waitFor(test, ms, ok, fail) {
+    var t0 = Date.now();
+    (function poll() {
+      if (test()) return ok();
+      if (Date.now() - t0 >= ms) return fail();
+      setTimeout(poll, 140);
+    })();
   }
   function loadThree(done, fail) {
     if (window.THREE && window.THREE.OrbitControls) { done(); return; }
+    var queue = [];
+    if (SCRIPT_BASE) queue.push([SCRIPT_BASE + "vendor/three.min.js", SCRIPT_BASE + "vendor/OrbitControls.js", 9000]);
+    for (var c = 0; c < CDN_SETS.length; c++) queue.push([CDN_SETS[c][0], CDN_SETS[c][1], 16000]);
     var i = 0;
+    function afterThree(set) {
+      if (window.THREE && window.THREE.OrbitControls) { done(); return; }
+      appendScript(set[1]);
+      waitFor(function () { return !!(window.THREE && window.THREE.OrbitControls); }, set[2], done, next);
+    }
     function next() {
-      if (i >= CDN_SETS.length) { fail(); return; }
-      var set = CDN_SETS[i++];
-      if (window.THREE) {
-        loadScript(set[1], function () {
-          if (window.THREE.OrbitControls) done(); else next();
-        }, next);
-        return;
-      }
-      loadScript(set[0], function () {
-        if (!window.THREE) { next(); return; }
-        loadScript(set[1], function () {
-          if (window.THREE.OrbitControls) done(); else next();
-        }, next);
-      }, next);
+      if (window.THREE && window.THREE.OrbitControls) { done(); return; }
+      if (i >= queue.length) { fail(); return; }
+      var set = queue[i++];
+      if (window.THREE) { afterThree(set); return; }
+      appendScript(set[0]);
+      waitFor(function () { return !!window.THREE; }, set[2], function () { afterThree(set); }, next);
     }
     next();
   }
