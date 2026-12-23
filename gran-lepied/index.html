@@ -903,5 +903,245 @@
   select("119A");
 })();
 </script>
+
+<!-- ===== 24시간 AI 상담사 위젯 (순수 HTML/CSS/JS · 외부 서버/API 없음) ===== -->
+<style id="aic-style">
+/* ===== 24시간 AI 상담사 위젯 ===== */
+.aic-root{--aic-navy:#1B2430;--aic-navy-2:#2A3644;--aic-gold:#C7A66A;--aic-gold-soft:#E3C894;--aic-surface:#FCFAF5;--aic-body:#F6F3EB;--aic-ink:#1B2029;--aic-muted:#6C6E72;--aic-line:rgba(27,36,48,.12);--aic-line-2:rgba(27,36,48,.22);--aic-bubble:#FFFFFF;--aic-user:#1B2430;--aic-user-ink:#F6F1E7;--aic-bar-h:70px;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){
+  .aic-root{--aic-surface:#131A22;--aic-body:#0E141B;--aic-ink:#F0EBE1;--aic-muted:#9BA3AE;--aic-line:rgba(240,235,225,.14);--aic-line-2:rgba(240,235,225,.26);--aic-bubble:#1B2430;--aic-user:#2D3B4C;--aic-user-ink:#F6F1E7}
+}
+.aic-launcher{position:fixed;right:14px;bottom:calc(var(--aic-bar-h) + 12px);z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.aic-launcher__avatar{position:relative;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#FFFFFF,#F0EADF 68%,#E3D9C6);box-shadow:0 12px 26px -12px rgba(10,15,22,.6),0 0 0 1px rgba(199,166,106,.7),0 0 0 4px rgba(255,255,255,.55)}
+.aic-launcher__avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.aic-launcher__avatar::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(199,166,106,.5);animation:aicPulse 2.8s ease-out infinite;pointer-events:none}
+.aic-launcher__dot{position:absolute;right:2px;bottom:2px;width:12px;height:12px;border-radius:50%;background:#3FC796;border:2px solid #FDFBF6;box-shadow:0 0 0 2px rgba(63,199,150,.22)}
+.aic-launcher__pill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:linear-gradient(180deg,#242F3D,#1B2430);color:#F4EFE4;font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;border:1px solid rgba(199,166,106,.55);box-shadow:0 10px 20px -12px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);line-height:1.2}
+.aic-launcher__pill i{width:5px;height:5px;border-radius:50%;background:#4FD1A1;display:block}
+@keyframes aicPulse{0%{transform:scale(.96);opacity:.8}70%{transform:scale(1.22);opacity:0}100%{transform:scale(1.22);opacity:0}}
+.aic-back{position:fixed;inset:0;z-index:70;background:rgba(8,12,18,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:none}
+.aic-back.is-open{display:block;animation:aicFade .2s ease both}
+.aic-sheet{position:fixed;z-index:71;left:10px;right:10px;bottom:calc(var(--aic-bar-h) + 10px);max-width:420px;margin-left:auto;margin-right:auto;height:min(620px,calc(100dvh - var(--aic-bar-h) - 96px));display:none;flex-direction:column;background:var(--aic-surface);color:var(--aic-ink);border-radius:22px;overflow:hidden;border:1px solid var(--aic-line);box-shadow:0 30px 64px -24px rgba(8,12,18,.62);outline:none}
+.aic-sheet.is-open{display:flex;animation:aicUp .24s cubic-bezier(.2,.7,.3,1) both}
+@keyframes aicFade{from{opacity:0}to{opacity:1}}
+@keyframes aicUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.aic-head{flex:none;display:flex;align-items:center;gap:10px;padding:12px 10px 12px 14px;background:linear-gradient(180deg,#202A38,#18212C);color:#F5F1E7;border-bottom:1px solid rgba(199,166,106,.35)}
+.aic-head__av{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 25%,#fff,#EDE6D8);box-shadow:0 0 0 1px rgba(199,166,106,.7)}
+.aic-head__av img{width:100%;height:100%;object-fit:cover;display:block}
+.aic-head__t{flex:1;min-width:0}
+.aic-head__t b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aic-head__s{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(245,241,231,.74);margin-top:2px;letter-spacing:-.01em}
+.aic-head__s i{width:6px;height:6px;border-radius:50%;background:#4FD1A1;box-shadow:0 0 0 3px rgba(79,209,161,.18);display:block}
+.aic-x{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:#F5F1E7;cursor:pointer}
+.aic-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.aic-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 12px 10px;background:var(--aic-body);display:flex;flex-direction:column;gap:9px}
+.aic-msg{display:flex;max-width:100%}
+.aic-msg--bot{justify-content:flex-start}
+.aic-msg--user{justify-content:flex-end}
+.aic-bub{max-width:89%;padding:11px 13px;border-radius:6px 16px 16px 16px;background:var(--aic-bubble);border:1px solid var(--aic-line);font-size:15px;line-height:1.64;letter-spacing:-.015em;color:var(--aic-ink);box-shadow:0 8px 18px -16px rgba(15,20,28,.45);word-break:keep-all}
+.aic-bub b{font-weight:800;color:var(--aic-ink)}
+.aic-msg--user .aic-bub{border-radius:16px 6px 16px 16px;background:var(--aic-user);border-color:transparent;color:var(--aic-user-ink);font-weight:600;word-break:break-word}
+.aic-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.aic-act{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.aic-act--gold{background:linear-gradient(135deg,#DCC08C,#BC9759);color:#221705}
+.aic-act--line{border:1.5px solid rgba(27,36,48,.55);color:var(--aic-ink);background:transparent}
+@media (prefers-color-scheme:dark){.aic-act--line{border-color:rgba(226,201,148,.55)}}
+.aic-typing{display:inline-flex;align-items:center;gap:4px;padding:14px}
+.aic-typing i{width:6px;height:6px;border-radius:50%;background:#9A9DA2;animation:aicDot 1s infinite ease-in-out}
+.aic-typing i:nth-child(2){animation-delay:.15s}
+.aic-typing i:nth-child(3){animation-delay:.3s}
+@keyframes aicDot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.aic-chips{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px 5px;background:var(--aic-surface);border-top:1px solid var(--aic-line)}
+.aic-chip{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--aic-line-2);background:var(--aic-bubble);color:var(--aic-ink);font-size:13.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;font-family:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.aic-chip:active{transform:scale(.97)}
+.aic-chip--gold{border-color:transparent;background:linear-gradient(135deg,#DCC08C,#BC9759);color:#221705}
+.aic-chip--dark{border-color:transparent;background:var(--aic-navy);color:#F5F1E7}
+.aic-form{flex:none;display:flex;gap:7px;padding:7px 12px 6px;background:var(--aic-surface)}
+.aic-in{flex:1;min-width:0;height:46px;border-radius:14px;border:1.5px solid var(--aic-line-2);background:var(--aic-bubble);color:var(--aic-ink);padding:0 13px;font-size:16px;font-family:inherit;outline:none;-webkit-appearance:none;appearance:none}
+.aic-in::placeholder{color:var(--aic-muted);opacity:.85}
+.aic-in:focus{border-color:#B99254;box-shadow:0 0 0 3px rgba(199,166,106,.18)}
+.aic-send{flex:none;width:46px;height:46px;border-radius:50%;background:var(--aic-navy);color:#F5F1E7;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.aic-send svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.aic-note{flex:none;padding:0 14px 11px;background:var(--aic-surface);font-size:10.5px;line-height:1.5;color:var(--aic-muted);text-align:center;letter-spacing:-.01em;margin:0}
+@media (prefers-color-scheme:dark){.aic-send{background:var(--aic-navy-2);border:1px solid rgba(226,201,148,.45)}.aic-chip--dark{background:var(--aic-navy-2);border:1px solid rgba(226,201,148,.35)}}
+@media (prefers-reduced-motion:reduce){.aic-launcher__avatar::after,.aic-typing i{animation:none!important}.aic-sheet.is-open,.aic-back.is-open{animation:none!important}}
+@media (min-width:780px){.aic-sheet{left:auto;right:max(16px,calc((100vw - 940px)/2 + 16px));margin:0}.aic-launcher{right:max(16px,calc((100vw - 940px)/2 + 16px))}}
+</style>
+<div class="aic-root" id="aic-root">
+  <button type="button" class="aic-launcher" id="aic-launcher" aria-haspopup="dialog" aria-controls="aic-sheet" aria-expanded="false" aria-label="둔산 그랑 르피에드 24시간 AI 상담 열기">
+    <span class="aic-launcher__avatar">
+      <img src="ai-robot.png" alt="" width="58" height="58">
+      <span class="aic-launcher__dot" aria-hidden="true"></span>
+    </span>
+    <span class="aic-launcher__pill"><i aria-hidden="true"></i>24시간 AI 상담</span>
+  </button>
+  <div class="aic-back" id="aic-back" aria-hidden="true"></div>
+  <section class="aic-sheet" id="aic-sheet" role="dialog" aria-modal="true" aria-labelledby="aic-title" tabindex="-1">
+    <header class="aic-head">
+      <span class="aic-head__av"><img src="ai-robot.png" alt="" width="42" height="42"></span>
+      <div class="aic-head__t">
+        <b id="aic-title">둔산 그랑 르피에드 AI 상담</b>
+        <span class="aic-head__s"><i aria-hidden="true"></i>온라인 · 24시간 자동 안내</span>
+      </div>
+      <button type="button" class="aic-x" id="aic-close" aria-label="상담창 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="aic-body" id="aic-body" aria-live="polite"></div>
+    <div class="aic-chips" id="aic-chips" aria-label="빠른 질문"></div>
+    <form class="aic-form" id="aic-form" autocomplete="off">
+      <input class="aic-in" id="aic-in" type="text" enterkeyhint="send" placeholder="궁금한 내용을 입력하세요" aria-label="질문 입력">
+      <button class="aic-send" type="submit" aria-label="보내기"><svg viewBox="0 0 24 24"><path d="M4.5 12 20 4.5l-4.2 15L11 13.5 4.5 12z"/><path d="m11 13.5 4-4.5"/></svg></button>
+    </form>
+    <p class="aic-note">※ 24시간 자동 안내 창이며, 정확한 잔여 호실·최신 조건은 담당자 상담 기준으로 확인해 주세요.</p>
+  </section>
+</div>
+<script id="aic-script">
+(function(){
+  "use strict";
+  var CFG = {"siteName": "둔산 그랑 르피에드", "tel": "01082365653", "telDisplay": "010-8236-5653", "form": "https://naver.me/Gfr9ZQWT", "welcome": "둔산 그랑 르피에드 24시간 자동 상담사입니다. 궁금하신 항목을 누르거나 질문을 입력해 주세요!", "unknown": "정확한 잔여 호실·최신 조건은 담당자 상담이나 방문예약으로 바로 안내해 드려요.", "chips": [{"label": "분양가·조건", "cat": "price"}, {"label": "평형·타입", "cat": "units"}, {"label": "위치·모델하우스", "cat": "location"}, {"label": "입주·규모", "cat": "movein"}, {"label": "방문예약", "href": "https://naver.me/Gfr9ZQWT", "blank": true, "cls": "aic-chip--gold"}, {"label": "전화 상담", "href": "tel:01082365653", "cls": "aic-chip--dark"}], "answers": {"price": {"t": "동·호수별 <b>분양가·잔여세대·계약 조건</b>은 상황에 따라 달라져 <b>상담 시 당일 기준</b>으로 안내합니다.<br>분양 상담 <b>장보윤 실장 010-8236-5653</b> 또는 방문예약으로 확인해 주세요.", "btns": 1}, "terms": {"t": "동·호수별 <b>분양가와 계약 조건</b>은 상황에 따라 달라져 <b>상담 시 당일 기준</b>으로 안내합니다.<br>· 시행 르피에드둔산피에프브이㈜ · 시공 ㈜대우건설<br>· 분양대금 관리: ㈜무궁화신탁 분양관리신탁<br>정확한 계약금·중도금·잔금 조건은 <b>장보윤 실장 010-8236-5653</b>으로 문의해 주세요.", "btns": 1}, "loan": {"t": "대출·금융 조건은 이 페이지에 안내된 내용이 없어요.<br>정확한 내용은 <b>장보윤 실장 010-8236-5653</b>으로 확인해 주세요.", "btns": 1}, "units": {"t": "전용 <b>119㎡</b> A~J 10개 타입 <b>824실</b>, 전용 <b>169㎡</b> A·B·C 3개 타입 <b>8실</b>, 총 13개 타입입니다.<br>· 119㎡: 101~105동 전 동 배치<br>· 169㎡: 101·102동 배치, 2025년 건축변경으로 A·B·C형 <b>바닥난방</b> 추가<br>타입별 분양가·잔여 호실은 상담 시 당일 기준으로 안내합니다.", "btns": 1}, "location": {"t": "<b>사업지</b>: 대전 서구 둔산동 1380-2·1380-5번지 일원 (옛 홈플러스 둔산점 부지)<br><b>모델하우스</b>: 대전 유성구 봉명동 1017-10 · 1호선 유성온천역 인근<br>※ 모델하우스와 사업지는 위치가 다르며, 관람은 <b>방문예약제</b>로 운영됩니다.", "btns": 1}, "movein": {"t": "지하 8층~지상 47층 <b>5개동(101~105동)</b>, 총 <b>832실</b>입니다.<br>· 전용 119㎡ 824실 · 전용 169㎡ 8실<br>· 시공 ㈜대우건설 · 2023년 5월 착공<br>· 입주 <b>2028년 5월 예정</b> (공정에 따라 변동될 수 있음)"}, "parking": {"t": "오피스텔 주차 <b>1,885대</b>(실당 약 <b>2.26대</b>), 전기차 충전시설 103대가 계획돼 있습니다. 주차장은 지하 2층~지하 8층입니다."}, "transit": {"t": "<b>1호선 시청역·정부청사역</b>을 함께 쓰는 자리이고, <b>2호선 샘머리공원역(트램)</b>이 예정되어 있습니다.<br>※ 2호선 트램은 예정 계획으로 개통 시기와 노선은 변경될 수 있습니다."}, "school": {"t": "<b>초등</b> 한밭초·서원초<br><b>중·고등</b> 문정중·탄방중·충남고·둔산여고<br>둔산 중심상업지구 <b>학원클러스터</b> 인접<br>※ 배정 예정 학교는 해당 교육청에서 확인해 주세요."}, "community": {"t": "약 <b>1,100평</b> 커뮤니티입니다.<br>· 지하 1층: A Pied Pool 실내수영장, Spa Club, Fitness Club, Golf Club, Concierge Lounge<br>· 지상 3층: Pied Club(조식 서비스 예정), Study·Senior·Pet·Creative Club, Smart Farm<br>· 47층: Sunset Lounge, Skyline Suite, Private Dining, Family Club<br>천장고 2.6m 설계입니다."}, "builder": {"t": "시공 <b>㈜대우건설</b> · 시행 르피에드둔산피에프브이㈜ · 분양관리신탁 ㈜무궁화신탁입니다."}, "gifts": {"t": "이 페이지에 안내된 사은품 정보는 없습니다. 방문·계약 관련 혜택은 <b>장보윤 실장 010-8236-5653</b>으로 확인해 주세요.", "btns": 1}, "schedule": {"t": "· 2023년 4월 오피스텔 분양광고 · 2023년 5월 착공<br>· 2025년 건축변경(전용 169㎡ A·B·C형 바닥난방 추가)<br>· 입주 <b>2028년 5월 예정</b><br>※ 이 페이지 수치는 2026년 9월 21일 기준입니다."}, "phone": {"t": "분양 상담은 <b>장보윤 실장 010-8236-5653</b>입니다. 전화 상담 또는 방문예약으로 잔여 세대·분양가·계약 조건을 확인해 주세요.", "btns": 1}, "reserve": {"t": "모델하우스 관람은 <b>방문예약제</b>로 운영됩니다. 아래 <b>방문예약(네이버폼)</b>으로 신청하시면 담당자가 확인 후 안내드립니다.", "btns": 1}}};
+  var root = document.getElementById("aic-root");
+  if(!root) return;
+  var launcher = document.getElementById("aic-launcher");
+  var back = document.getElementById("aic-back");
+  var sheet = document.getElementById("aic-sheet");
+  var body = document.getElementById("aic-body");
+  var chips = document.getElementById("aic-chips");
+  var form = document.getElementById("aic-form");
+  var input = document.getElementById("aic-in");
+  var closeBtn = document.getElementById("aic-close");
+  var lastFocus = null;
+  var busy = false;
+
+  /* ---------- 하단 고정 바 높이 측정 ---------- */
+  function syncBar(){
+    var bar = document.querySelector(".callbar");
+    var h = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
+    root.style.setProperty("--aic-bar-h", (h > 0 ? h : 68) + "px");
+  }
+  syncBar();
+  window.addEventListener("resize", syncBar);
+  window.addEventListener("orientationchange", function(){ setTimeout(syncBar, 250); });
+  window.addEventListener("load", syncBar);
+  if(window.ResizeObserver){
+    var bar = document.querySelector(".callbar");
+    if(bar){ try{ new ResizeObserver(syncBar).observe(bar); }catch(e){} }
+  }
+
+  /* ---------- 유틸 ---------- */
+  function scrollBottom(){ setTimeout(function(){ body.scrollTop = body.scrollHeight; }, 20); }
+  function el(tag, cls, html){ var d = document.createElement(tag); if(cls) d.className = cls; if(html != null) d.innerHTML = html; return d; }
+
+  function actsHtml(){
+    return '<div class="aic-acts">' +
+      '<a class="aic-act aic-act--gold" href="' + CFG.form + '" target="_blank" rel="noopener">방문예약</a>' +
+      '<a class="aic-act aic-act--line" href="tel:' + CFG.tel + '">전화 상담</a>' +
+      '</div>';
+  }
+
+  function addMsg(who, html, withActs){
+    var row = el("div", "aic-msg aic-msg--" + who);
+    var bub = el("div", "aic-bub", html + (withActs ? actsHtml() : ""));
+    row.appendChild(bub);
+    body.appendChild(row);
+    scrollBottom();
+    return row;
+  }
+
+  /* ---------- 첫 인사 + 빠른 질문 ---------- */
+  addMsg("bot", CFG.welcome, false);
+
+  CFG.chips.forEach(function(c){
+    if(c.href){
+      var a = el("a", "aic-chip" + (c.cls ? " " + c.cls : ""), c.label);
+      a.href = c.href;
+      if(c.blank){ a.target = "_blank"; a.rel = "noopener"; }
+      chips.appendChild(a);
+    } else {
+      var b = el("button", "aic-chip" + (c.cls ? " " + c.cls : ""), c.label);
+      b.type = "button";
+      b.addEventListener("click", function(){ ask(c.label, c.cat); });
+      chips.appendChild(b);
+    }
+  });
+
+  /* ---------- 키워드 매칭 ---------- */
+  var RULES = [
+    ["reserve",  /예약|내방|관람|견학|방문하고|방문할|방문하면|방문하면/],
+    ["phone",    /전화|번호|연락|상담|문의|문자|카톡|담당|연락처/],
+    ["loan",     /대출|융자|금리|자금|할부/],
+    ["terms",    /계약금|중도금|잔금|무이자|이자|납부|분납|전매|조건/],
+    ["price",    /분양가|분양금|가격|얼마|금액|공급금액|시세|비용|평단가/],
+    ["parking",  /주차/],
+    ["location", /위치|주소|어디|모델하우스|견본|홍보관|찾아|오시는|약도|지도|사업지|현장/],
+    ["transit",  /교통|지하철|전철|버스|ktx|srt|트램|역세권|호선|기차|철도|도로|고속|연산역|교대역|거제역|시청역|정부청사역|샘머리공원역|오송역|유성온천역|망미역/],
+    ["school",   /학군|학교|초등|중학교|고등학교|학원|교육|초교/],
+    ["community",/커뮤니티|수영|헬스|피트니스|골프|조식|시설|도서관|라운지|게스트|사우나|스파|편의/],
+    ["builder",  /시공|건설|브랜드|시행|신탁/],
+    ["gifts",    /사은품|선물|혜택|상품권|증정/],
+    ["schedule", /일정|청약|분양일|모집|계약일|오픈|언제 분양/],
+    ["units",    /평형|타입|전용|면적|평수|평면|구조|방\s?[0-9]|방 ?2개|방 ?두|방 ?세|몇평|호실|실수|타입별/],
+    ["movein",   /입주|언제|준공|완공|세대|규모|몇동|몇실|동수/]
+  ];
+
+  function resolve(text){
+    var q = String(text || "").toLowerCase().replace(/\s+/g, "");
+    if(/^(안녕|하이|헬로|반가|굿모닝|좋은아침|안녕하세요|안녕하십니까)/.test(q)) return {t: CFG.welcome};
+    if(/고마|감사|고맙|땡큐/.test(q)) return {t: "감사합니다! 추가로 궁금한 점이 있으면 언제든 물어보세요."};
+    for(var i = 0; i < RULES.length; i++){
+      if(RULES[i][1].test(q)){
+        var a = CFG.answers[RULES[i][0]];
+        if(a) return a;
+      }
+    }
+    return {t: CFG.unknown, btns: 1};
+  }
+
+  function ask(text, cat){
+    var t = String(text || "").trim();
+    if(!t || busy) return;
+    addMsg("user", t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"), false);
+    input.value = "";
+    busy = true;
+    var typing = el("div", "aic-msg aic-msg--bot");
+    typing.appendChild(el("div", "aic-bub aic-typing", "<i></i><i></i><i></i>"));
+    body.appendChild(typing);
+    scrollBottom();
+    setTimeout(function(){
+      typing.parentNode && typing.parentNode.removeChild(typing);
+      var a = cat ? CFG.answers[cat] : resolve(t);
+      if(!a) a = {t: CFG.unknown, btns: 1};
+      addMsg("bot", a.t, !!a.btns);
+      busy = false;
+    }, 380);
+  }
+
+  /* ---------- 열기/닫기 ---------- */
+  function openChat(){
+    lastFocus = document.activeElement;
+    back.classList.add("is-open");
+    sheet.classList.add("is-open");
+    launcher.setAttribute("aria-expanded", "true");
+    syncBar();
+    try{ sheet.focus({preventScroll:true}); }catch(e){ sheet.focus(); }
+    scrollBottom();
+  }
+  function closeChat(){
+    back.classList.remove("is-open");
+    sheet.classList.remove("is-open");
+    launcher.setAttribute("aria-expanded", "false");
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  launcher.addEventListener("click", openChat);
+  closeBtn.addEventListener("click", closeChat);
+  back.addEventListener("click", closeChat);
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && sheet.classList.contains("is-open")) closeChat();
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    ask(input.value);
+  });
+})();
+</script>
 </body>
 </html>
