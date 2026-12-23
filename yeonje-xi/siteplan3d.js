@@ -436,6 +436,10 @@
       '<p class="sp3__fb-note">※ 이해를 돕기 위한 3D 단지 모형(참고용)이며, 실제 시공·동별 세부 배치와 차이가 있을 수 있습니다.</p>';
     fb.hidden = false;
     section.classList.add("is-fallback");
+    var hintF = section.querySelector(".sp3__hint");
+    if (hintF) { hintF.hidden = false; hintF.textContent = "현재 기기·환경에서는 2D 배치도로 안내합니다."; }
+    var chipsF = section.querySelector(".sp3__chips");
+    if (chipsF) chipsF.hidden = true;
     var views = section.querySelectorAll(".sp3__views button");
     for (var i = 0; i < views.length; i++) views[i].disabled = true;
   }
@@ -1185,6 +1189,10 @@
     var key = section.getAttribute("data-site");
     var site = SITES[key];
     if (!site) return;
+    if (/[?&]sp3=2d(&|$)/.test(location.search)) {
+      showFallback(section, site, "2D 배치도로 표시 중입니다. 3D 보기는 기본 주소에서 열립니다.");
+      return;
+    }
     loadThree(function () {
       try { initScene(section, site); }
       catch (e) { showFallback(section, site, "3D 보기를 준비하는 중 문제가 생겨 2D 배치도로 안내합니다."); }
