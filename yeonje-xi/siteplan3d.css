@@ -111,16 +111,16 @@
 .sp3__labels{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .sp3__label{
   position:absolute;left:0;top:0;pointer-events:auto;
-  display:inline-flex;align-items:baseline;gap:4px;
-  padding:4px 9px 4px 10px;border-radius:999px;
+  display:inline-flex;align-items:baseline;gap:3px;
+  padding:3px 8px 3px 9px;border-radius:999px;
   background:rgba(11,20,33,.86);border:1px solid rgba(214,182,128,.62);
-  color:#F7F2E8;font-size:12px;font-weight:800;letter-spacing:-.02em;line-height:1.25;
+  color:#F7F2E8;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.25;
   white-space:nowrap;cursor:pointer;
   box-shadow:0 8px 16px -10px rgba(0,0,0,.85);
   transition:background .14s ease,color .14s ease,border-color .14s ease;
   will-change:transform;
 }
-.sp3__label span{font-size:9px;font-weight:700;color:#E3C79B;letter-spacing:.03em}
+.sp3__label span{font-size:8.5px;font-weight:700;color:#E3C79B;letter-spacing:.02em}
 .sp3__label.is-on{background:linear-gradient(180deg,#F0D9AB,#D9B87D);color:#182438;border-color:#F6E7C8}
 .sp3__label.is-on span{color:#46351A}
 .sp3__label:focus-visible{outline:2px solid #E7CD9C;outline-offset:2px}

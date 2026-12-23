@@ -62,17 +62,17 @@
 
   function baseColors() {
     return {
-      slabTop: 0x213831, slabSide: 0x12211E,
-      lawnA: 0x2C4A3A, lawnB: 0x355A46,
-      path: 0xD6CAB0, plaza: 0xCFC4AD, darkPlaza: 0x1D2A39,
-      water: 0x2B6D7C, waterRim: 0xD2C6AC,
-      sand: 0xC7A16A,
-      road: 0x131B27, roadLine: 0xC8B689, sidewalk: 0x565347,
-      track: 0x9A6A4B,
+      slabTop: 0x2A463C, slabSide: 0x142522,
+      lawnA: 0x35594A, lawnB: 0x406B58,
+      path: 0xD9CEB5, plaza: 0xC9BEA7, darkPlaza: 0x243344,
+      water: 0x2F7A8A, waterRim: 0xD5C9AE,
+      sand: 0xCBA873,
+      road: 0x182231, roadLine: 0xCDBB8E, sidewalk: 0x5B584C,
+      track: 0xA4734F,
       glass: 0x16283F, crown: 0xC7A66A,
-      podium: 0xD0C3AB, podiumTop: 0xA6977A,
-      trunk: 0x463A30, leafA: 0x3A6A52, leafB: 0x4C7D62,
-      context: 0x101B2A, fog: 0x0B1626,
+      podium: 0xD3C6AE, podiumTop: 0xA6977A,
+      trunk: 0x4A3D32, leafA: 0x3F7359, leafB: 0x528A6A,
+      context: 0x14202F, fog: 0x0B1626,
       ring: 0xF0D6A4
     };
   }
@@ -93,7 +93,7 @@
       site: [[0, 0], [162, 0], [170, 9], [172, 29], [168, 42], [151, 53], [126, 66], [100, 66], [97, 56], [0, 56]],
       buildings: [
         {
-          id: "101", name: "101동", tag: "43F", floors: 43, labelAt: [140, 24], crown: "tall",
+          id: "101", name: "101동", tag: "43F", floors: 43, labelAt: [143, 24], crown: "tall",
           boxes: wingBoxes(140, 24, 12.5, [[-52, 17.5, 7.0, 11.2], [-125, 16.5, 7.0, 10.8], [164, 17.0, 7.2, 11.0], [36, 17.0, 7.0, 11.0], [94, 16.5, 7.0, 10.8]]),
           info: {
             sub: "43층 · 190세대 · 5개 호실/층",
@@ -119,7 +119,7 @@
           }
         },
         {
-          id: "103", name: "103동", tag: "42F", floors: 42, labelAt: [46, 23],
+          id: "103", name: "103동", tag: "42F", floors: 42, labelAt: [41, 23],
           boxes: wingBoxes(46, 23, 11.5, [[-45, 15.5, 6.6, 10.2], [-135, 15.5, 6.6, 10.2], [45, 15.5, 6.6, 10.2], [135, 15.5, 6.6, 10.2]]),
           info: {
             sub: "42층 · 155세대 · 4개 호실/층",
@@ -506,7 +506,7 @@
       track: std(C.track, 0.95, 0),
       slabTop: std(C.slabTop, 1, 0),
       slabSide: std(C.slabSide, 1, 0),
-      crown: std(C.crown, 0.32, 0.72, { emissive: 0x4a371a, emissiveIntensity: 0.45 }),
+      crown: std(C.crown, 0.42, 0.25, { emissive: 0x6b4e22, emissiveIntensity: 0.55 }),
       podium: std(C.podium, 0.9, 0.04, { emissive: 0x2b2418, emissiveIntensity: 0.18 }),
       podiumTop: std(C.podiumTop, 0.95, 0),
       trunk: std(C.trunk, 1, 0),
@@ -518,9 +518,9 @@
     };
 
     /* ---------- lights ---------- */
-    var hemi = new THREE.HemisphereLight(0xdce8f8, 0x1b2836, 0.56);
+    var hemi = new THREE.HemisphereLight(0xe0eafc, 0x243240, 0.68);
     scene.add(hemi);
-    var sun = new THREE.DirectionalLight(0xfff1d8, 0.86);
+    var sun = new THREE.DirectionalLight(0xfff1d8, 0.95);
     sun.position.set(site.cx - site.W * 0.85, site.hTop * 1.55 + 40, site.cz + site.D * 1.5);
     sun.target.position.set(site.cx, 0, site.cz);
     scene.add(sun); scene.add(sun.target);
@@ -533,7 +533,7 @@
     sun.shadow.mapSize.height = sun.shadow.mapSize.width;
     sun.shadow.bias = -0.0006;
     if ("normalBias" in sun.shadow) sun.shadow.normalBias = 0.03;
-    var fill = new THREE.DirectionalLight(0x93b4dd, 0.22);
+    var fill = new THREE.DirectionalLight(0x93b4dd, 0.26);
     fill.position.set(site.cx + site.W, site.hTop * 0.8, site.cz - site.D * 1.4);
     scene.add(fill);
 
@@ -722,7 +722,7 @@
       var cv = document.createElement("canvas");
       cv.width = cw; cv.height = ch;
       var ctx = cv.getContext("2d");
-      ctx.fillStyle = "#16283F";
+      ctx.fillStyle = "#1B3150";
       ctx.fillRect(0, 0, cw, ch);
       var f, b;
       for (f = 0; f < floors; f++) {
@@ -732,17 +732,17 @@
           var wx = b * 12 + 1.4, ww = 9.2, wy = y0 + 1.3, wh = fh - 3.7;
           if (r < 0.17) {
             ctx.globalAlpha = 0.55 + 0.45 * rand(seed + 9, f, b);
-            ctx.fillStyle = r < 0.045 ? "#F4D9A4" : "#DFBF86";
+            ctx.fillStyle = r < 0.045 ? "#F6DBAB" : "#E3C28B";
           } else {
             ctx.globalAlpha = 1;
-            ctx.fillStyle = r < 0.52 ? "#223A5B" : "#1A2F4E";
+            ctx.fillStyle = r < 0.52 ? "#2A476E" : "#213A5C";
           }
           ctx.fillRect(wx, wy, ww, wh);
           ctx.globalAlpha = 1;
-          ctx.fillStyle = "#0C1728";
+          ctx.fillStyle = "#0E1B2E";
           ctx.fillRect(b * 12 - 0.8, y0, 1.7, fh);
         }
-        ctx.fillStyle = "#0D1829";
+        ctx.fillStyle = "#101E33";
         ctx.fillRect(0, y0 + fh - 2.1, cw, 2.1);
         /* 10층 단위 얇은 샴페인 라인 */
         if ((f + 1) % 10 === 0) {
@@ -773,8 +773,8 @@
         tex.needsUpdate = true;
         tex.repeat.set(Math.max(1, Math.round(bx.w / 4.0)), 1);
         var mat = new THREE.MeshStandardMaterial({
-          map: tex, roughness: 0.5, metalness: 0.3,
-          emissiveMap: tex, emissive: 0x6f5632, emissiveIntensity: 0.52
+          map: tex, roughness: 0.45, metalness: 0.12,
+          emissiveMap: tex, emissive: 0x8a6c42, emissiveIntensity: 0.6
         });
         mats.push(mat);
         var mesh = new THREE.Mesh(new THREE.BoxGeometry(bx.w, bh, bx.d), mat);
@@ -882,8 +882,8 @@
         var st = bldState[b.id], on = b.id === selected;
         st.ring.visible = on;
         st.mats.forEach(function (m) {
-          m.emissive.setHex(on ? 0xb98b47 : 0x6f5632);
-          m.emissiveIntensity = on ? 0.8 : 0.52;
+          m.emissive.setHex(on ? 0xd6a45a : 0x8a6c42);
+          m.emissiveIntensity = on ? 0.95 : 0.6;
         });
         chips[b.id].classList.toggle("is-on", on);
         chips[b.id].setAttribute("aria-pressed", on ? "true" : "false");
@@ -917,8 +917,8 @@
       var rr = Math.sqrt(Math.pow(W * 0.5, 2) + Math.pow(D * 0.5, 2) + Math.pow(hTop * 0.56, 2));
       var rt = Math.sqrt(Math.pow(W * 0.5, 2) + Math.pow(D * 0.5, 2)) * 1.04;
       var bT = [cx, hTop * 0.42, cz];
-      var bD = norm3([-0.32, 0.56, 1]);
-      var bDist = fitDist(rr, 1.02);
+      var bD = norm3([-0.34, 0.6, 1]);
+      var bDist = fitDist(rr, 0.92);
       var fT = [cx, hTop * 0.46, cz];
       var fD = norm3([0.0, 0.2, 1]);
       var tT = [cx, 0, cz];
