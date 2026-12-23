@@ -94,7 +94,7 @@
 
 /* reset */
 .sp3__reset{
-  position:absolute;right:10px;top:10px;z-index:6;
+  position:absolute;right:10px;bottom:10px;z-index:6;
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   height:40px;padding:0 13px 0 10px;border-radius:999px;
   border:1px solid rgba(226,197,150,.6);

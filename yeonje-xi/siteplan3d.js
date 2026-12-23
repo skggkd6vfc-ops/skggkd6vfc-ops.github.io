@@ -506,13 +506,14 @@
       track: std(C.track, 0.95, 0),
       slabTop: std(C.slabTop, 1, 0),
       slabSide: std(C.slabSide, 1, 0),
-      crown: std(C.crown, 0.42, 0.25, { emissive: 0x6b4e22, emissiveIntensity: 0.55 }),
+      crown: std(C.crown, 0.42, 0.25, { emissive: 0x5c441f, emissiveIntensity: 0.5 }),
+      roof: std(0x1B2D43, 0.85, 0.08),
       podium: std(C.podium, 0.9, 0.04, { emissive: 0x2b2418, emissiveIntensity: 0.18 }),
       podiumTop: std(C.podiumTop, 0.95, 0),
       trunk: std(C.trunk, 1, 0),
       leafA: std(C.leafA, 0.95, 0, { flatShading: true }),
       leafB: std(C.leafB, 0.95, 0, { flatShading: true }),
-      context: std(C.context, 1, 0),
+      context: std(0x101A28, 1, 0),
       contextTop: std(0x172539, 1, 0),
       ring: new THREE.MeshBasicMaterial({ color: C.ring, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })
     };
@@ -784,13 +785,18 @@
         mesh.userData.b = b.id;
         group.add(mesh);
         pickables.push(mesh);
-        /* crown */
+        /* crown: 샴페인 골드 파라펫 + 안쪽 어두운 옥상 */
         var tall = (b.crown === "tall" && bx.rot === 0);
-        var chh = tall ? 4.6 : 1.9;
-        var crown = new THREE.Mesh(new THREE.BoxGeometry(bx.w + 0.9, chh, bx.d + 0.9), M.crown);
+        var chh = tall ? 4.2 : 1.8;
+        var crown = new THREE.Mesh(new THREE.BoxGeometry(bx.w + 0.8, chh, bx.d + 0.8), M.crown);
         crown.position.set(bx.x, bh + chh / 2, bx.z);
         crown.rotation.y = -bx.rot * DEG;
+        crown.castShadow = true;
         group.add(crown);
+        var roof = new THREE.Mesh(new THREE.BoxGeometry(Math.max(1.5, bx.w - 1.6), 0.3, Math.max(1.5, bx.d - 1.6)), M.roof);
+        roof.position.set(bx.x, bh + chh + 0.06, bx.z);
+        roof.rotation.y = -bx.rot * DEG;
+        group.add(roof);
       });
       scene.add(group);
       /* selection ring */
@@ -829,7 +835,7 @@
       var el = makeLabel("sp3__label", "<b>" + esc(b.name) + "</b><span>" + esc(b.tag) + "</span>", b.name + " 정보 보기");
       el.setAttribute("data-bld", b.id);
       el.addEventListener("click", function (ev) { ev.stopPropagation(); selectBuilding(b.id); });
-      labels.push({ el: el, x: b.labelAt[0], y: b.floors * site.floorH + 4.4, z: b.labelAt[1] });
+      labels.push({ el: el, x: b.labelAt[0], y: b.floors * site.floorH + (b.crown === "tall" ? 7.8 : 4.8), z: b.labelAt[1] });
     });
     (site.places || []).forEach(function (p) {
       var el = document.createElement("div");
@@ -923,10 +929,14 @@
       var fD = norm3([0.0, 0.2, 1]);
       var tT = [cx, 0, cz];
       var tD = norm3([0, 1, 0.055]);
+      /* 상단 평면: 타워 옥상(가장 가까운 면)까지 화면 안에 들어오도록 거리 보정 */
+      var td0 = fitDist(rt, 1.0);
+      var td1 = hTop + fitDist(rt, 0.94);
+      var topDist = Math.max(td0, td1) * 1.03;
       poses = {
         bird: { tgt: bT, pos: addScaled(bT, bD, bDist) },
         front: { tgt: fT, pos: addScaled(fT, fD, fitDist(rr, 0.98)) },
-        top: { tgt: tT, pos: addScaled(tT, tD, fitDist(rt, 0.98)) }
+        top: { tgt: tT, pos: addScaled(tT, tD, topDist) }
       };
       birdDist = bDist;
       controls.minDistance = bDist * 0.28;
