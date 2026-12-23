@@ -1110,25 +1110,30 @@
     })();
   }
   function loadThree(done, fail) {
-    if (window.THREE && window.THREE.OrbitControls) { done(); return; }
-    var queue = [];
-    if (SCRIPT_BASE) queue.push([SCRIPT_BASE + "vendor/three.min.js", SCRIPT_BASE + "vendor/OrbitControls.js", 9000]);
-    for (var c = 0; c < CDN_SETS.length; c++) queue.push([CDN_SETS[c][0], CDN_SETS[c][1], 16000]);
-    var i = 0;
-    function afterThree(set) {
-      if (window.THREE && window.THREE.OrbitControls) { done(); return; }
-      appendScript(set[1]);
-      waitFor(function () { return !!(window.THREE && window.THREE.OrbitControls); }, set[2], done, next);
+    function okAll() { return !!(window.THREE && window.THREE.OrbitControls); }
+    if (okAll()) { done(); return; }
+    var three = [], orbit = [];
+    if (SCRIPT_BASE) {
+      three.push([SCRIPT_BASE + "vendor/three.min.js", 30000]);
+      orbit.push([SCRIPT_BASE + "vendor/OrbitControls.js", 20000]);
     }
-    function next() {
-      if (window.THREE && window.THREE.OrbitControls) { done(); return; }
-      if (i >= queue.length) { fail(); return; }
-      var set = queue[i++];
-      if (window.THREE) { afterThree(set); return; }
-      appendScript(set[0]);
-      waitFor(function () { return !!window.THREE; }, set[2], function () { afterThree(set); }, next);
+    three.push([CDN_SETS[0][0], 18000], [CDN_SETS[1][0], 18000]);
+    orbit.push([CDN_SETS[0][1], 12000], [CDN_SETS[1][1], 12000]);
+    function loadOrbit(i) {
+      if (okAll()) { done(); return; }
+      if (i >= orbit.length) { fail(); return; }
+      appendScript(orbit[i][0]);
+      waitFor(function () { return !!(window.THREE && window.THREE.OrbitControls); }, orbit[i][1], done,
+        function () { loadOrbit(i + 1); });
     }
-    next();
+    function loadCore(i) {
+      if (window.THREE) { loadOrbit(0); return; }
+      if (i >= three.length) { fail(); return; }
+      appendScript(three[i][0]);
+      waitFor(function () { return !!window.THREE; }, three[i][1],
+        function () { loadOrbit(0); }, function () { loadCore(i + 1); });
+    }
+    loadCore(0);
   }
   function startSection(section) {
     if (section.getAttribute("data-sp3-started")) return;
