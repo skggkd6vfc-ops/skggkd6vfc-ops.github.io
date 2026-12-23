@@ -1095,6 +1095,7 @@
 })();
 </script>
 
+
 <!-- ===== 24시간 AI 상담사 위젯 (순수 HTML/CSS/JS · 외부 서버/API 없음) ===== -->
 <style id="aic-style">
 /* ===== 24시간 AI 상담사 위젯 ===== */
@@ -1120,7 +1121,7 @@
 .aic-head__av{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 25%,#fff,#EDE6D8);box-shadow:0 0 0 1px rgba(199,166,106,.7)}
 .aic-head__av img{width:100%;height:100%;object-fit:cover;display:block}
 .aic-head__t{flex:1;min-width:0}
-.aic-head__t b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aic-head__t b{display:block;font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1.24;white-space:normal;word-break:keep-all}
 .aic-head__s{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(245,241,231,.74);margin-top:2px;letter-spacing:-.01em}
 .aic-head__s i{width:6px;height:6px;border-radius:50%;background:#4FD1A1;box-shadow:0 0 0 3px rgba(79,209,161,.18);display:block}
 .aic-x{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:#F5F1E7;cursor:pointer}
@@ -1142,8 +1143,8 @@
 .aic-typing i:nth-child(2){animation-delay:.15s}
 .aic-typing i:nth-child(3){animation-delay:.3s}
 @keyframes aicDot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-.aic-chips{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px 5px;background:var(--aic-surface);border-top:1px solid var(--aic-line)}
-.aic-chip{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--aic-line-2);background:var(--aic-bubble);color:var(--aic-ink);font-size:13.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;font-family:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.aic-chips{flex:none;display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px 4px;background:var(--aic-surface);border-top:1px solid var(--aic-line)}
+.aic-chip{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 10px;border-radius:999px;border:1px solid var(--aic-line-2);background:var(--aic-bubble);color:var(--aic-ink);font-size:13px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;font-family:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .aic-chip:active{transform:scale(.97)}
 .aic-chip--gold{border-color:transparent;background:linear-gradient(135deg,#DCC08C,#BC9759);color:#221705}
 .aic-chip--dark{border-color:transparent;background:var(--aic-navy);color:#F5F1E7}
