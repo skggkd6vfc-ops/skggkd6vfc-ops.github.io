@@ -10,5 +10,6 @@ var map = {
   "consult": "osong-hillstate/consult/"
 };
 var k = (location.hash || "#gran").slice(1);
-document.getElementById("f").src = map[k] || map.gran;
+var base = map[k] || map.gran;
+document.getElementById("f").src = base + (base.indexOf("?") >= 0 ? "&" : "?") + "cb=" + Date.now();
 </script></body></html>
