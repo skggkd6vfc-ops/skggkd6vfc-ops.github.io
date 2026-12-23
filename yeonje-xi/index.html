@@ -386,6 +386,7 @@
   "numberOfAccommodationUnits":499
 }
 </script>
+  <link rel="stylesheet" href="siteplan3d.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -437,6 +438,49 @@
   <section class="panel is-on" id="p-1" role="tabpanel" aria-labelledby="tab-1">
     <div class="kicker"><h2>사업 개요</h2><span class="latin">Overview</span></div>
     <p class="lede">연산동 1123-1번지 일원, 지하 4층~지상 43층 3개동 499세대입니다. 전용 84㎡ 단일 평형을 84A~84D 네 가지 타입으로 구성했습니다.</p>
+
+    <!-- ===== 3D 단지 배치도 ===== -->
+    <section class="sp3" data-site="yeonje" aria-label="3D 단지 배치도">
+      <div class="sp3__head">
+        <div>
+          <span class="sp3__eyebrow">3D SITE PLAN</span>
+          <h3 class="sp3__title">3D 단지 배치도</h3>
+        </div>
+        <p class="sp3__guide">드래그로 회전<br>두 손가락으로 확대·축소</p>
+      </div>
+      <div class="sp3__frame">
+        <div class="sp3__stage">
+          <div class="sp3__compass" aria-hidden="true"><span class="sp3__cmpp"><b>N</b><i></i></span></div>
+          <button type="button" class="sp3__reset" aria-label="3D 시점 초기화">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            초기화
+          </button>
+          <div class="sp3__labels"></div>
+          <div class="sp3__loading"><i></i>3D 배치도 불러오는 중…</div>
+          <div class="sp3__fallback" hidden></div>
+        </div>
+        <div class="sp3__tools">
+          <div class="sp3__views" role="group" aria-label="시점 선택">
+            <button type="button" data-sp3-view="bird" class="is-on">조감 뷰</button>
+            <button type="button" data-sp3-view="front">정면 뷰</button>
+            <button type="button" data-sp3-view="top">상단 평면</button>
+          </div>
+          <ul class="sp3__legend" aria-hidden="true">
+            <li><span><i class="lg lg--b"></i>주거동</span></li>
+            <li><span><i class="lg lg--e"></i>출입구</span></li>
+            <li><span><i class="lg lg--p"></i>놀이터</span></li>
+            <li><span><i class="lg lg--w"></i>조경·수변</span></li>
+            <li><span><i class="lg lg--c"></i>커뮤니티</span></li>
+          </ul>
+          <div class="sp3__info">
+            <div class="sp3__chips" role="group" aria-label="동 선택"></div>
+            <p class="sp3__hint">동을 탭하거나 동 번호를 누르면 층수·타입·특징을 볼 수 있어요.</p>
+            <div class="sp3__card" hidden></div>
+          </div>
+        </div>
+      </div>
+      <p class="sp3__note">공개 단지배치도·동호수배치도 기준으로 제작한 참고 모형입니다.<br>※ 이해를 돕기 위한 3D 단지 모형(참고용)이며, 실제 시공·동별 세부 배치와 차이가 있을 수 있습니다.</p>
+    </section>
 
     <figure class="figure">
       <img src="exterior-dusk.jpg" alt="연제 갤러리자이 저녁 조감도">
@@ -1336,5 +1380,6 @@
   });
 })();
 </script>
+<script src="siteplan3d.js"></script>
 </body>
 </html>
