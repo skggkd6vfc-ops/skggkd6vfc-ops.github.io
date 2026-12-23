@@ -89,6 +89,8 @@
       title: "연제 갤러리자이",
       floorH: 3.2,
       colors: yC,
+      birdDir: [-0.34, 0.6, 1],
+      frontDir: [0, 0.2, 1],
       /* 북: -z, 동: +x (단위 m) — 단지 경계 */
       site: [[0, 0], [162, 0], [170, 9], [172, 29], [168, 42], [151, 53], [126, 66], [100, 66], [97, 56], [0, 56]],
       buildings: [
@@ -221,6 +223,8 @@
       title: "힐스테이트 오송레이크센트럴 2단지",
       floorH: 3.2,
       colors: oC,
+      birdDir: [-0.28, 0.95, 1],
+      frontDir: [0, 0.22, -1],
       site: [[3, 0], [126, 0], [126, -9], [175, -9], [175, 133], [3, 133]],
       buildings: [
         {
@@ -835,7 +839,7 @@
       var el = makeLabel("sp3__label", "<b>" + esc(b.name) + "</b><span>" + esc(b.tag) + "</span>", b.name + " 정보 보기");
       el.setAttribute("data-bld", b.id);
       el.addEventListener("click", function (ev) { ev.stopPropagation(); selectBuilding(b.id); });
-      labels.push({ el: el, x: b.labelAt[0], y: b.floors * site.floorH + (b.crown === "tall" ? 7.8 : 4.8), z: b.labelAt[1] });
+      labels.push({ el: el, x: b.labelAt[0], y: b.floors * site.floorH + (b.crown === "tall" ? 7.8 : 4.8), z: b.labelAt[1], isBld: true });
     });
     (site.places || []).forEach(function (p) {
       var el = document.createElement("div");
@@ -923,10 +927,10 @@
       var rr = Math.sqrt(Math.pow(W * 0.5, 2) + Math.pow(D * 0.5, 2) + Math.pow(hTop * 0.56, 2));
       var rt = Math.sqrt(Math.pow(W * 0.5, 2) + Math.pow(D * 0.5, 2)) * 1.04;
       var bT = [cx, hTop * 0.42, cz];
-      var bD = norm3([-0.34, 0.6, 1]);
+      var bD = norm3(site.birdDir || [-0.34, 0.6, 1]);
       var bDist = fitDist(rr, 0.92);
       var fT = [cx, hTop * 0.46, cz];
-      var fD = norm3([0.0, 0.2, 1]);
+      var fD = norm3(site.frontDir || [0, 0.2, 1]);
       var tT = [cx, 0, cz];
       var tD = norm3([0, 1, 0.055]);
       /* 상단 평면: 타워 옥상(가장 가까운 면)까지 화면 안에 들어오도록 거리 보정 */
@@ -1029,7 +1033,18 @@
     /* ---------- frame loop ---------- */
     var compassEl = section.querySelector(".sp3__cmpp");
     var v3 = new THREE.Vector3(), c1 = new THREE.Vector3(), c2 = new THREE.Vector3();
-    var onScreen = true;
+    var onScreen = false;
+    if ("IntersectionObserver" in window) {
+      try {
+        new IntersectionObserver(function (es) {
+          var v = es[0].isIntersecting;
+          if (v && !onScreen) needsRender = true;
+          onScreen = v;
+        }, { threshold: 0.01 }).observe(stage);
+      } catch (eI) { onScreen = true; }
+    } else {
+      onScreen = true;
+    }
     function stepAnim(now) {
       if (!anim) return false;
       var t = Math.min(1, (now - anim.t0) / anim.dur);
@@ -1040,14 +1055,38 @@
       return true;
     }
     function updateLabels() {
-      for (var i = 0; i < labels.length; i++) {
-        var lb = labels[i];
+      var bl = [], i, lb, vis;
+      for (i = 0; i < labels.length; i++) {
+        lb = labels[i];
         v3.set(lb.x, lb.y, lb.z).project(camera);
-        var vis = v3.z > -1 && v3.z < 1 && v3.x > -1.2 && v3.x < 1.2 && v3.y > -1.3 && v3.y < 1.2;
+        vis = v3.z > -1 && v3.z < 1 && v3.x > -1.2 && v3.x < 1.2 && v3.y > -1.3 && v3.y < 1.2;
         if (!vis) { if (!lb.hidden) { lb.el.classList.add("is-hidden"); lb.hidden = true; } continue; }
         if (lb.hidden) { lb.el.classList.remove("is-hidden"); lb.hidden = false; }
-        var px = (v3.x * 0.5 + 0.5) * w, py = (-v3.y * 0.5 + 0.5) * h;
-        lb.el.style.transform = "translate3d(" + px.toFixed(1) + "px," + py.toFixed(1) + "px,0) translate(-50%,-100%)";
+        lb.px = (v3.x * 0.5 + 0.5) * w;
+        lb.py = (-v3.y * 0.5 + 0.5) * h;
+        if (lb.isBld) bl.push(lb);
+        else lb.el.style.transform = "translate3d(" + lb.px.toFixed(1) + "px," + lb.py.toFixed(1) + "px,0) translate(-50%,-100%)";
+      }
+      /* 동 번호 라벨 겹침 방지: 왼쪽부터 배치하며 겹치면 위로 살짝 올림 */
+      bl.sort(function (a, b2) { return a.px - b2.px; });
+      var placed = [];
+      for (i = 0; i < bl.length; i++) {
+        lb = bl[i];
+        if (!lb.el._w) { lb.el._w = lb.el.offsetWidth || 52; lb.el._h = lb.el.offsetHeight || 20; }
+        var lw = lb.el._w, lh = lb.el._h;
+        var rx0 = lb.px - lw / 2, rx1 = lb.px + lw / 2, ry1 = lb.py, ry0 = lb.py - lh;
+        var guard = 0, j, hit, q;
+        while (guard < 4) {
+          hit = false;
+          for (j = 0; j < placed.length; j++) {
+            q = placed[j];
+            if (rx0 < q[1] + 2 && rx1 > q[0] - 2 && ry1 > q[2] + 1 && ry0 < q[3] - 1) { hit = true; break; }
+          }
+          if (!hit) break;
+          ry1 -= lh + 3; ry0 = ry1 - lh; guard++;
+        }
+        placed.push([rx0, rx1, ry0, ry1]);
+        lb.el.style.transform = "translate3d(" + lb.px.toFixed(1) + "px," + ry1.toFixed(1) + "px,0) translate(-50%,-100%)";
       }
     }
     function updateCompass() {
@@ -1078,11 +1117,6 @@
       try { new ResizeObserver(resize).observe(stage); } catch (eR) { window.addEventListener("resize", resize); }
     } else {
       window.addEventListener("resize", resize);
-    }
-    if ("IntersectionObserver" in window) {
-      try {
-        new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }, { threshold: 0.01 }).observe(stage);
-      } catch (eI) {}
     }
 
     var rafId = 0;
