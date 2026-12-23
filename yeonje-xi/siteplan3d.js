@@ -456,13 +456,22 @@
     var w = stage.clientWidth || 340, h = stage.clientHeight || 340;
     var C = site.colors;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    /* 소프트웨어 렌더러(SwiftShader 등)면 그림자·고해상도 도트를 끄고 가볍게 */
+    var LOW = false;
+    try {
+      var gctx = renderer.getContext();
+      var dbgExt = gctx.getExtension("WEBGL_debug_renderer_info");
+      var rname = dbgExt ? String(gctx.getParameter(dbgExt.UNMASKED_RENDERER_WEBGL) || "") : "";
+      LOW = /swiftshader|llvmpipe|software|basic render/i.test(rname);
+    } catch (eLow) { LOW = false; }
+
+    renderer.setPixelRatio(LOW ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(w, h, false);
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = !LOW;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.setClearColor(0x000000, 0);
     var canvas = renderer.domElement;
     canvas.setAttribute("aria-label", site.title + " 3D 단지 배치도. 드래그로 회전하고 두 손가락이나 휠로 확대·축소할 수 있습니다.");
@@ -517,12 +526,12 @@
     sun.position.set(site.cx - site.W * 0.85, site.hTop * 1.55 + 40, site.cz + site.D * 1.5);
     sun.target.position.set(site.cx, 0, site.cz);
     scene.add(sun); scene.add(sun.target);
-    sun.castShadow = true;
+    sun.castShadow = !LOW;
     var sm = Math.max(site.W, site.D) * 0.78;
     sun.shadow.camera.left = -sm; sun.shadow.camera.right = sm;
     sun.shadow.camera.top = sm; sun.shadow.camera.bottom = -sm;
     sun.shadow.camera.near = 10; sun.shadow.camera.far = 900;
-    sun.shadow.mapSize.width = w > 700 ? 2048 : 1024;
+    sun.shadow.mapSize.width = LOW ? 512 : 1024;
     sun.shadow.mapSize.height = sun.shadow.mapSize.width;
     sun.shadow.bias = -0.0006;
     if ("normalBias" in sun.shadow) sun.shadow.normalBias = 0.03;
@@ -871,6 +880,7 @@
     function selectBuilding(id) {
       if (id && !bldState[id]) id = null;
       selected = id || null;
+      needsRender = true;
       site.buildings.forEach(function (b) {
         var st = bldState[b.id], on = b.id === selected;
         st.ring.visible = on;
@@ -895,7 +905,6 @@
     controls.zoomSpeed = 0.82;
     controls.minPolarAngle = 0.02;
     controls.maxPolarAngle = Math.PI * 0.492;
-    controls.autoRotateSpeed = 0.42;
 
     var W = site.W, D = site.D, cx = site.cx, cz = site.cz, hTop = site.hTop;
     var aspect = w / h;
@@ -941,10 +950,10 @@
       viewBtns.forEach(function (btn) { btn.classList.toggle("is-on", btn.getAttribute("data-sp3-view") === name); });
     }
     var anim = null;
+    var needsRender = true;
     function flyTo(name) {
       var p = poses[name];
       if (!p) return;
-      controls.autoRotate = false;
       anim = {
         t0: performance.now(), dur: 880,
         p0: camera.position.clone(), p1: new THREE.Vector3(p.pos[0], p.pos[1], p.pos[2]),
@@ -960,8 +969,8 @@
         var p = poses[name];
         camera.position.set(p.pos[0], p.pos[1], p.pos[2]);
         controls.target.set(p.tgt[0], p.tgt[1], p.tgt[2]);
-        controls.autoRotate = (name === "bird");
         controls.update();
+        needsRender = true;
       } else {
         flyTo(name);
       }
@@ -983,8 +992,8 @@
       setView("bird", false);
     });
 
-    controls.addEventListener("start", function () { controls.autoRotate = false; anim = null; });
-    controls.autoRotate = true;
+    controls.addEventListener("start", function () { anim = null; needsRender = true; });
+    controls.addEventListener("change", function () { needsRender = true; });
 
     /* ---------- pick (tap) ---------- */
     var ray = new THREE.Raycaster();
@@ -1015,16 +1024,13 @@
     var v3 = new THREE.Vector3(), c1 = new THREE.Vector3(), c2 = new THREE.Vector3();
     var onScreen = true;
     function stepAnim(now) {
-      if (!anim) return;
+      if (!anim) return false;
       var t = Math.min(1, (now - anim.t0) / anim.dur);
       var k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       camera.position.lerpVectors(anim.p0, anim.p1, k);
       controls.target.lerpVectors(anim.g0, anim.g1, k);
-      if (t >= 1) {
-        var nm = anim.name;
-        anim = null;
-        if (nm === "bird") controls.autoRotate = true;
-      }
+      if (t >= 1) anim = null;
+      return true;
     }
     function updateLabels() {
       for (var i = 0; i < labels.length; i++) {
@@ -1059,6 +1065,7 @@
       w = nw; h = nh;
       camera.aspect = w / h; camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+      needsRender = true;
     }
     if (window.ResizeObserver) {
       try { new ResizeObserver(resize).observe(stage); } catch (eR) { window.addEventListener("resize", resize); }
@@ -1075,14 +1082,18 @@
     function loop(now) {
       rafId = requestAnimationFrame(loop);
       if (!onScreen) return;
-      stepAnim(now);
-      controls.update();
-      renderer.render(scene, camera);
-      updateLabels();
-      updateCompass();
-      pulse(now);
+      var moved = stepAnim(now);
+      var ctl = controls.update();
+      if (selected && !LOW) { pulse(now); needsRender = true; }
+      if (moved || ctl || needsRender) {
+        needsRender = false;
+        renderer.render(scene, camera);
+        updateLabels();
+        updateCompass();
+      }
     }
     if (loading) loading.hidden = true;
+    needsRender = true;
     requestAnimationFrame(loop);
   }
 
