@@ -432,16 +432,17 @@
       out.push('<text x="' + b.labelAt[0] + '" y="' + (b.labelAt[1] + 1.6) + '" text-anchor="middle" font-size="5" font-weight="800" fill="#F7F2E8" stroke="#0A1524" stroke-width="1.7" paint-order="stroke" font-family="Pretendard,sans-serif">' + esc(b.name) + '</text>');
     });
     out.push("</svg>");
-    fb.innerHTML = '<p>' + esc(message || "이 기기에서는 3D 보기를 표시할 수 없어 2D 배치도로 대신 안내합니다.") + '</p>' + out.join("") +
-      '<p class="sp3__fb-note">※ 이해를 돕기 위한 3D 단지 모형(참고용)이며, 실제 시공·동별 세부 배치와 차이가 있을 수 있습니다.</p>';
+    fb.innerHTML = '<p>' + esc(message || "이 기기에서는 3D 보기를 표시할 수 없어 2D 배치도로 대신 안내합니다.") + '</p>' + out.join("");
     fb.hidden = false;
     section.classList.add("is-fallback");
     var hintF = section.querySelector(".sp3__hint");
     if (hintF) { hintF.hidden = false; hintF.textContent = "현재 기기·환경에서는 2D 배치도로 안내합니다."; }
     var chipsF = section.querySelector(".sp3__chips");
     if (chipsF) chipsF.hidden = true;
+    var resetF = section.querySelector(".sp3__reset");
+    if (resetF) resetF.hidden = true;
     var views = section.querySelectorAll(".sp3__views button");
-    for (var i = 0; i < views.length; i++) views[i].disabled = true;
+    for (var i = 0; i < views.length; i++) { views[i].disabled = true; views[i].classList.remove("is-on"); }
   }
 
   /* ---------------- 3D scene ---------------- */

@@ -32,6 +32,7 @@
   }
 }
 .sp3 *{box-sizing:border-box}
+.sp3 [hidden]{display:none !important}
 .sp3 button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 
 .sp3__head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 0 10px}
