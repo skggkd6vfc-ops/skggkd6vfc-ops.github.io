@@ -532,7 +532,7 @@
       if(e.isIntersecting) setOn(e.target.id);
     });
   }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
-  Object.keys(map).forEach(function(id){ io.observe(document.getElementById(id)); });
+  Array.prototype.slice.call(document.querySelectorAll("main > section")).forEach(function(s){ io.observe(s); });
 })();
 </script>
 
